@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BigGeo Marketplace — Marharyta Levenets</title>
+  <meta name="description" content="Case study: designing one-click “Buy Now” purchasing for BigGeo Marketplace.">
+  <meta property="og:title" content="BigGeo Marketplace — Marharyta Levenets">
+  <meta property="og:description" content="Case study: designing one-click “Buy Now” purchasing for BigGeo Marketplace.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script>
+    /* Switches the animations on. If main.js never loads, everything is shown anyway. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="index.html">Rita Levenets</a>
+    <a class="nav__link" href="works.html">Works</a>
+    <a class="nav__link" href="about.html">About me</a>
+  </header>
+
+  <main class="cs" style="--cs: var(--forest); --cs-accent: var(--lime)">
+
+    <article class="cs__article">
+
+      <header class="cs-hero">
+        <p class="eyebrow">BigGeo Marketplace</p>
+        <h1 class="cs-hero__title cs-hero__title--compact display" data-words>Revolutionizing Data Purchases with <em>one-click buying</em></h1>
+        <a class="cs-hero__link" href="https://marketplace.biggeo.com/" target="_blank" rel="noopener">Visit BigGeo Marketplace ↗</a>
+      </header>
+      <div class="cs-hero__media" data-appear="hero">
+        <img src="assets/images/biggeo-hero.png" width="2400" height="1024" alt="BigGeo Marketplace interface">
+      </div>
+
+      <section class="cs-info">
+        <div class="cs-info__col">
+          <h2 class="eyebrow">Project summary</h2>
+          <p class="cs-lead">BigGeo Marketplace is a centralized hub where data buyers and sellers transact and manage geospatial data, connecting enterprises with high-quality datasets.</p>
+          <dl class="cs-meta">
+            <div><dt>Client</dt><dd>BigGeo</dd></div>
+            <div><dt>My role</dt><dd>Product Designer</dd></div>
+            <div><dt>Year</dt><dd>2025</dd></div>
+            <div><dt>Industry</dt><dd>SaaS, Data Management</dd></div>
+          </dl>
+          <h2 class="eyebrow">What I did</h2>
+          <div class="cs-lead">
+            <p>I worked directly with the PM and two developers.</p>
+            <p>My responsibilities spanned from mapping the current buyer journey (and finding where it broke down) to designing the end-to-end purchase flow, building the component library in Figma, and supporting QA before launch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band cs-band--dark" data-appear="up">
+        <header class="cs-band__head">
+          <p class="cs-label">Problem</p>
+          <h2 class="cs-title title" data-words>Ever tried buying data? <em>If no - be ready to get stuck emailing providers for days</em></h2>
+        </header>
+        <div class="cs-band__body cs-split">
+          <img src="assets/images/biggeo-problem.png" width="400" height="356" alt="A data buyer stuck waiting for a provider's reply" loading="lazy">
+          <div class="cs-text">
+            <p>Imagine. You find data but can't buy it with one click, you're stuck filling forms and waiting.</p>
+            <p>This frustrated buyers and left providers missing out on quick sales. The friction in the purchasing process was costing both sides time and money.</p>
+            <p>I mapped the existing buyer journey end-to-end and identified 6 distinct drop-off points — most happening at the "contact provider" step. That data became my argument for the Buy Now feature.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Solution</p>
+          <h2 class="cs-title title" data-words>No more waiting — <em>just seamless purchase</em></h2>
+        </header>
+        <div class="cs-band__body cs-split cs-split--reverse">
+          <div class="cs-text">
+            <p>Say goodbye to contact forms and emails.</p>
+            <p>I designed the "Buy Now" flow from scratch — user flow diagrams, wireframes, high-fidelity Figma prototypes, and a Stripe integration spec for the dev team. I also redesigned the Marketplace search and filter experience alongside it, since discovery and purchase needed to feel like one seamless journey, not two separate products.</p>
+          </div>
+          <img class="cs-round" src="assets/images/biggeo-solution.png" width="412" height="280" alt="Buy Now flow in BigGeo Marketplace" loading="lazy">
+        </div>
+      </section>
+
+      <section class="cs-band cs-band--dark cs-gallery" data-appear="up">
+        <p class="cs-label">Intial design</p>
+        <img src="assets/images/biggeo-initial.png" width="2000" height="1045" alt="Initial design of the purchase flow" loading="lazy">
+        <p class="cs-label">Final design</p>
+        <img src="assets/images/biggeo-final.png" width="2000" height="1045" alt="Final design of the purchase flow" loading="lazy">
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Impact</p>
+          <h2 class="cs-title title" data-words>The "Buy Now" feature — <em>a game-changer</em></h2>
+        </header>
+        <div class="cs-band__body">
+          <div class="cs-text">
+            <p>The "Buy Now" feature removed what had been a multi-day purchasing process. Since launch, transactions that previously required back-and-forth emails are now completed in minutes. Internal stakeholder feedback after the first month was consistently positive, and support contacts about the purchasing process decreased noticeably — confirming the friction we identified in research was the core issue.</p>
+          </div>
+          <ul class="cs-facts">
+            <li><span>Purchases completed in</span> <strong>minutes instead of days</strong></li>
+            <li><strong>Fewer</strong> <span>support contacts about buying</span></li>
+            <li><span>Internal feedback highlighted</span> <strong>higher satisfaction</strong></li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+
+    <nav class="cs-next" aria-label="More work">
+      <a href="works.html">← Back to All Works</a>
+      <a href="care-checklist.html">Care Checklist →</a>
+    </nav>
+
+    <!-- Contact -->
+    <section class="cta">
+      <div class="cta__head">
+        <h2 class="title" data-words>Let's work <em>together</em></h2>
+        <p class="body-lg">Feel free to reach out and always happy to connect!</p>
+      </div>
+      <div class="contact">
+        <a class="contact__row" href="mailto:margarita.levenets43@gmail.com">
+          <span>Email</span>
+          <span class="contact__value">margarita.levenets43@gmail.com<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span>
+        </a>
+        <a class="contact__row" href="https://www.linkedin.com/in/marharyta-levenets" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span class="contact__value">linkedin.com/marharyta-levenets<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="footer__logo" href="index.html">Rita Levenets</a>
+    <p class="footer__copy">© 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>

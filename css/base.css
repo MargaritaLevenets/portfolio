@@ -1,0 +1,157 @@
+/* ==========================================================================
+   base.css — loaded by every page
+   Fonts, design tokens, and the motion system (word reveals, scroll reveals,
+   page transition). Page layout lives in styles.css / case-study.css.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, all under the SIL Open Font License) ------- */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/instrument-serif-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/instrument-serif-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+/* System fallbacks sized to match, so text does not jump when the fonts load */
+@font-face {
+  font-family: "Instrument Serif Placeholder";
+  src: local("Times New Roman");
+  ascent-override: 117.87%; descent-override: 36.91%; line-gap-override: 0%; size-adjust: 83.99%;
+}
+@font-face {
+  font-family: "DM Sans Placeholder";
+  src: local("Arial");
+  ascent-override: 94.36%; descent-override: 29.49%; line-gap-override: 0%; size-adjust: 105.13%;
+}
+@font-face {
+  font-family: "Inter Placeholder";
+  src: local("Arial");
+  ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0%; size-adjust: 107.89%;
+}
+
+/* ---------- Tokens --------------------------------------------------------- */
+:root {
+  --bg: rgb(248, 246, 243);
+  --bg-alt: rgb(235, 233, 228);
+  --text: rgb(42, 49, 50);
+  --muted: rgb(95, 101, 102);
+  --accent: rgb(255, 89, 0);
+  --line: rgba(10, 32, 30, 0.15);
+
+  /* project accents */
+  --navy: rgb(0, 22, 102);
+  --blue-tint: rgb(202, 220, 252);
+  --forest: rgb(10, 33, 31);
+  --charcoal: #292423;
+  --sky: #93D5FF;
+  --pine: #354F45;
+  --mint: #B9E4C6;
+  --lime: #D8FF85;
+
+  --serif: "Instrument Serif", "Instrument Serif Placeholder", serif;
+  --sans: "DM Sans", "DM Sans Placeholder", sans-serif;
+  --inter: "Inter", "Inter Placeholder", sans-serif;
+
+  /* Page gutter: 76px desktop, 40px tablet, 16px phone */
+  --gutter: 76px;
+
+  /* Spring easings (the same curves as the Framer originals). Browsers without
+     linear() fall back to the bezier approximations. */
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-bouncy: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --ease-swap: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0 0%, 0.001 0.5%, 0.0084 1.5%, 0.0283 2.8%, 0.0644 4.4%, 0.1175 6.4%, 0.1859 8.5%, 0.266 10.9%, 0.3532 13.5%, 0.4429 16.3%, 0.5305 19.3%, 0.6128 22.4%, 0.6872 25.8%, 0.7523 29.3%, 0.8076 33%, 0.8533 36.8%, 0.8901 40.8%, 0.9192 45%, 0.9415 49.3%, 0.9584 53.8%, 0.9708 58.4%, 0.9799 63.1%, 0.9863 68%, 0.9908 73%, 0.994 78.1%, 0.9961 83.4%, 0.9975 88.8%, 0.9984 94.3%, 1 100%);
+    --spring-bouncy: linear(0 0%, 0.0009 0.5%, 0.0081 1.5%, 0.0278 2.8%, 0.0645 4.4%, 0.1199 6.4%, 0.1934 8.5%, 0.2819 10.9%, 0.3805 13.5%, 0.4836 16.3%, 0.5856 19.3%, 0.6813 22.4%, 0.7667 25.8%, 0.8393 29.3%, 0.8979 33%, 0.9425 36.8%, 0.9744 40.8%, 0.9955 45%, 1.0078 49.3%, 1.0137 53.8%, 1.0152 58.4%, 1.014 63.1%, 1.0115 68%, 1.0087 73%, 1.006 78.1%, 1.0037 83.4%, 1.0021 88.8%, 1.001 94.3%, 1 100%);
+  }
+}
+@media (max-width: 1199.98px) { :root { --gutter: 40px; } }
+@media (max-width: 809.98px)  { :root { --gutter: 16px; } }
+
+/* ---------- Motion ---------------------------------------------------------
+   Everything below only applies when JavaScript is running (html.js), so the
+   site stays fully readable without it.
+
+   data-words            text appears word by word
+   data-appear="up"      block fades in and rises 80px when scrolled into view
+   data-appear="rise"    same, 40px
+   data-appear="pop"     80px with a slight bounce
+   data-appear="hero"    40px, slower, after a short delay
+   data-appear="drop"    drops in from above while scaling up
+   data-appear="fade"    opacity only
+   --------------------------------------------------------------------------- */
+.js [data-words] { visibility: hidden; }
+.js [data-words].is-split { visibility: visible; }
+.w { display: inline-block; }
+.js [data-words] .w {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur, 0.8s) var(--spring), transform var(--dur, 0.8s) var(--spring);
+  transition-delay: calc(0.2s + var(--i) * 75ms);
+}
+.js [data-words].is-in .w { opacity: 1; transform: none; }
+
+.js [data-appear] {
+  opacity: 0;
+  transition: opacity 0.8s var(--spring), transform 0.8s var(--spring);
+}
+.js [data-appear="up"]   { transform: translateY(80px); }
+.js [data-appear="rise"] { transform: translateY(40px); }
+.js [data-appear="pop"]  { transform: translateY(80px); transition-duration: 1s; transition-timing-function: var(--spring-bouncy); }
+.js [data-appear="hero"] { transform: translateY(40px); transition-duration: 1s; transition-delay: 0.3s; }
+.js [data-appear="drop"] { transform: translateY(-20px) scale(0.8); transition-duration: 0.6s; }
+.js [data-appear].is-in  { opacity: 1; transform: none; }
+
+/* Page transition: the new page wipes in from the left (Chrome, Edge, Safari 18.2+) */
+@view-transition { navigation: auto; }
+@property --wipe { syntax: "<number>"; initial-value: 0; inherits: false; }
+@keyframes page-wipe { from { --wipe: 0; } to { --wipe: 1; } }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: page-wipe 0.4s cubic-bezier(0.27, 0, 0.51, 1) both;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(-100% + 200% * var(--wipe)), transparent calc(200% * var(--wipe)));
+          mask-image: linear-gradient(90deg, #000 calc(-100% + 200% * var(--wipe)), transparent calc(200% * var(--wipe)));
+}
+
+/* Smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-words] .w,
+  .js [data-appear] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Visually hidden, still read by screen readers and text extraction */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}

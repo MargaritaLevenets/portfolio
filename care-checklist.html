@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Care Checklist — Marharyta Levenets</title>
+  <meta name="description" content="Case study: turning front-line outreach research into one shared encounter record staff can fill out on a phone.">
+  <meta property="og:title" content="Care Checklist — Marharyta Levenets">
+  <meta property="og:description" content="Case study: turning front-line outreach research into one shared encounter record staff can fill out on a phone.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script>
+    /* Switches the animations on. If main.js never loads, everything is shown anyway. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="index.html">Rita Levenets</a>
+    <a class="nav__link" href="works.html">Works</a>
+    <a class="nav__link" href="about.html">About me</a>
+  </header>
+
+  <main class="cs" style="--cs: var(--pine); --cs-accent: var(--mint)">
+
+    <article class="cs__article">
+
+      <header class="cs-hero">
+        <p class="eyebrow">Outreach care platform</p>
+        <h1 class="cs-hero__title cs-hero__title--compact display" data-words>From 5+ spreadsheets to <em>one shared encounter record</em></h1>
+        <p class="cs-hero__sub">I designed care checklists that outreach staff can fill out on a phone during a conversation, or skip when someone needs help right away.</p>
+        <a class="cs-hero__link" href="https://checkingin.co/" target="_blank" rel="noopener">Visit CheckingIn ↗</a>
+        <ul class="cs-hero__results" aria-label="Results">
+          <li><strong>5+ → 1</strong><span>spreadsheets replaced by one shared record</span></li>
+          <li><strong>~30 → 4–5 min</strong><span>to document one encounter</span></li>
+          <li><strong>0</strong><span>required fields, down from five required sections</span></li>
+          <li><strong>~2 months</strong><span>from discovery to production</span></li>
+        </ul>
+      </header>
+      <div class="cs-hero__media" data-appear="hero">
+        <img src="assets/images/care-hero-v2.jpg" width="3168" height="1344" alt="An outreach worker on the street filling in the checklist on a phone, next to the same New encounter screen on desktop">
+      </div>
+
+      <section class="cs-info">
+        <div class="cs-info__col">
+          <h2 class="eyebrow">Project summary</h2>
+          <p class="cs-lead">A care-coordination platform for community health and outreach teams in British Columbia. This module helps outreach, peer-support, and member-services staff support people most affected by substance use and track how each person is doing over time.</p>
+          <dl class="cs-meta cs-meta--wrap">
+            <div><dt>Domain</dt><dd>Community health &amp; outreach (B2B SaaS)</dd></div>
+            <div><dt>My role</dt><dd>Product Designer</dd></div>
+            <div><dt>Timeline</dt><dd>Jan – Mar 2026</dd></div>
+            <div><dt>Team</dt><dd>Product Lead, PM, Product Owner, Developer</dd></div>
+          </dl>
+          <h2 class="eyebrow">What I did</h2>
+          <div class="cs-lead">
+            <p>I designed how the three checklists work and fully owned how they look: I chose the component for every field (open field, dropdown or checkboxes), designed the mobile layout and the note-only path, and worked with the developers to ship them. The fields came from the community's own forms. The Product Lead and I grouped them into the three checklists.</p>
+            <p>I joined the stakeholder reviews and the front-line interview, built interactive prototypes with Claude for testing in Maze, and owned the “Passed away” status flow end to end.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band cs-band--dark" data-appear="up">
+        <header class="cs-band__head">
+          <p class="cs-label">Problem</p>
+          <h2 class="cs-title title" data-words>Care notes were everywhere, <em>so no one had the full picture</em></h2>
+        </header>
+        <div class="cs-band__body cs-stack">
+          <div class="cs-text">
+            <p>The same client could be supported by three teams with no shared record of what had happened.</p>
+          </div>
+          <!-- Icons: Material Symbols (outlined, weight 300), inlined as SVG -->
+          <div class="cs-points">
+            <div class="cs-point">
+              <span class="cs-point__icon"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M132.31-144.62q-29.92 0-51.12-21.19Q60-187 60-216.92v-481.54h60v481.54q0 5.38 3.46 8.84t8.85 3.46H780v60H132.31Zm140-140q-29.93 0-51.12-21.19Q200-327 200-356.92v-430.77q0-29.92 21.19-51.12Q242.38-860 272.31-860h199.23l80 80h276.15q29.92 0 51.12 21.19Q900-737.61 900-707.69v350.77q0 29.92-21.19 51.11-21.2 21.19-51.12 21.19H272.31Zm0-59.99h555.38q5.39 0 8.85-3.47 3.46-3.46 3.46-8.84v-350.77q0-5.39-3.46-8.85t-8.85-3.46H527l-80-80H272.31q-5.39 0-8.85 3.46t-3.46 8.85v430.77q0 5.38 3.46 8.84 3.46 3.47 8.85 3.47Zm-12.31 0V-800v455.39Z"/></svg></span>
+              <h3>5+ encrypted spreadsheets per team</h3>
+              <p>Excel, email, documents and paper, all kept separately.</p>
+            </div>
+            <div class="cs-point">
+              <span class="cs-point__icon"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M142.31-173.08v-60h116.92l-29.07-27.84q-49.31-45.62-70.12-102.12-20.81-56.5-20.81-114.19 0-103.69 60.73-185.96 60.73-82.27 159.27-112.96v63.23q-72.38 28.3-116.19 92.73-43.81 64.42-43.81 142.96 0 46.92 17.77 91.15 17.77 44.23 55.31 81.77l25.38 25.39v-109.54h60v215.38H142.31Zm312.65-121.88q-10.34-10.35-10.34-25.04t10.34-25.04q10.35-10.34 25.04-10.34t25.04 10.34q10.34 10.35 10.34 25.04t-10.34 25.04q-10.35 10.34-25.04 10.34t-25.04-10.34ZM450-435.38V-670h60v234.62h-60Zm150.77 251.53v-63.23q72.38-28.3 116.19-92.73 43.81-64.42 43.81-142.96 0-46.92-17.77-91.15-17.77-44.23-55.31-81.77l-25.38-25.39v109.54h-60v-215.38h215.38v60H700.77l29.07 27.84q47.47 47.47 69.2 103.04 21.73 55.58 21.73 113.27 0 103.69-60.73 185.96-60.73 82.27-159.27 112.96Z"/></svg></span>
+              <h3>Risk captured once, never updated</h3>
+              <p>Intake was a one-time form with five sections, but a person's situation can change every week.</p>
+            </div>
+            <div class="cs-point">
+              <span class="cs-point__icon"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M367.69-850v-60h224.62v60H367.69ZM450-407.69h60v-224.62h-60v224.62ZM348-126.77q-61.85-26.77-108.15-73.08-46.31-46.3-73.08-108.15Q140-369.85 140-440t26.77-132q26.77-61.85 73.08-108.15 46.3-46.31 108.15-73.08Q409.85-780 480-780q60.08 0 115.73 20.39 55.65 20.38 103.35 58.38l49.84-49.84 42.15 42.15-49.84 49.84q38 47.7 58.38 103.35Q820-500.08 820-440q0 70.15-26.77 132-26.77 61.85-73.08 108.15-46.3 46.31-108.15 73.08Q550.15-100 480-100t-132-26.77ZM678-242q82-82 82-198t-82-198q-82-82-198-82t-198 82q-82 82-82 198t82 198q82 82 198 82t198-82ZM480-440Z"/></svg></span>
+              <h3>~30 minutes to document one interaction</h3>
+              <p>That's how long it took in the old EMR. Staff told us anything over 5 minutes wouldn't get used.</p>
+            </div>
+            <div class="cs-point">
+              <span class="cs-point__icon"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M20-248.46v-48.77q0-39.92 41.69-65.58 41.7-25.65 108.7-25.65 11.07 0 22.3.69t22.62 2.69q-11.69 18.7-17.35 38.81-5.65 20.12-5.65 41.27v56.54H20Zm240 0v-55q0-28.09 15.77-51.35 15.77-23.27 45.46-40.57 29.69-17.31 70.16-25.96 40.46-8.66 88.46-8.66 48.92 0 89.38 8.66 40.46 8.65 70.15 25.96 29.7 17.3 45.16 40.57Q700-331.55 700-303.46v55H260Zm507.69 0v-56.42q0-22.57-5.34-42.54-5.35-19.96-16.04-37.66 11.77-2 22.5-2.69t21.19-.69q67 0 108.5 25.35 41.5 25.34 41.5 65.88v48.77H767.69Zm-444.61-60h314.46v-4.23q-6.15-24.23-51.08-40.77Q541.54-370 480-370q-61.54 0-106.46 16.54-44.93 16.54-50.46 40.77v4.23Zm-152.8-118.85q-28.28 0-48.32-20.11t-20.04-48.35q0-28.61 20.12-48.34 20.11-19.73 48.35-19.73 28.61 0 48.53 19.73 19.93 19.73 19.93 48.46 0 27.88-19.72 48.11-19.71 20.23-48.85 20.23Zm619.72 0q-28 0-48.23-20.23-20.23-20.23-20.23-48.11 0-28.73 20.23-48.46t48.3-19.73q28.93 0 48.66 19.73 19.73 19.73 19.73 48.34 0 28.24-19.68 48.35-19.68 20.11-48.78 20.11ZM480.14-460q-43.22 0-73.6-30.29-30.38-30.28-30.38-73.55 0-44.14 30.28-73.99 30.29-29.86 73.56-29.86 44.13 0 73.99 29.82 29.85 29.81 29.85 73.89 0 43.21-29.81 73.6Q524.21-460 480.14-460Zm.05-60q18.35 0 31-12.84 12.66-12.85 12.66-31.2 0-18.34-12.61-31-12.61-12.65-31.24-12.65-18.15 0-31 12.61-12.85 12.6-12.85 31.24 0 18.15 12.85 31Q461.85-520 480.19-520Zm.43 211.54ZM480-563.84Z"/></svg></span>
+              <h3>Up to ~100 interactions a day</h3>
+              <p>One peer worker can have this many, so every minute matters.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshot between the two dark blocks -->
+      <section class="cs-between">
+        <h3 class="cs-subtitle">Before: the existing intake</h3>
+        <p class="cs-between__text">The EMR form staff had to work with. Five required sections, filled in once.</p>
+        <figure class="cs-ph">
+          <img class="cs-round cs-framed" src="assets/images/care-intake-before.png?v=2" width="1600" height="1164" alt="The existing EMR intake form with five required sections listed on the left, and a stakeholder note asking for checklists" loading="lazy" style="width: 100%; height: auto">
+          <figcaption>Question text blurred for privacy.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-band cs-band--dark" data-appear="up">
+        <header class="cs-band__head">
+          <p class="cs-label">Discovery</p>
+          <h2 class="cs-title title" data-words>Testing our assumptions <em>before building</em></h2>
+        </header>
+        <div class="cs-band__body cs-stack">
+          <!-- Steps light up as you scroll (data-steps in js/main.js) -->
+          <div class="cs-process">
+            <div class="cs-process__aside cs-text">
+              <p>We started with a scoping draft and six questions we couldn't answer from the office.</p>
+            </div>
+            <ol class="cs-steps cs-steps--lines" data-steps>
+              <li class="cs-step"><span class="cs-step__num">1</span><p class="cs-step__line"><b>Artifact audit:</b> every field comes from forms staff already used.</p></li>
+              <li class="cs-step"><span class="cs-step__num">2</span><p class="cs-step__line"><b>Stakeholder reviews:</b> several rounds agreed the checklist should be light enough for a phone and attached to a dated note.</p></li>
+              <li class="cs-step"><span class="cs-step__num">3</span><p class="cs-step__line"><b>Client interview:</b> I walked an outreach worker through a prototype I built with Claude.</p></li>
+              <li class="cs-step"><span class="cs-step__num">4</span><p class="cs-step__line"><b>Maze test:</b> staff completed documentation tasks in the prototype, and we timed each one.</p></li>
+            </ol>
+          </div>
+
+          <div class="cs-stack">
+            <h3 class="cs-subtitle">From 22 columns to three checklists</h3>
+            <figure class="cs-ph">
+              <img class="cs-round cs-framed" src="assets/images/care-spreadsheet.png?v=2" width="1664" height="659" alt="Column headers of a team's call log spreadsheet: incident identification, contact information, incident overview, people involved, staff response, external support, follow-up and additional context" loading="lazy" style="width: 100%; height: auto">
+              <figcaption>One team's spreadsheet: 22 columns for every call. Title blurred for privacy.</figcaption>
+            </figure>
+            <div class="cs-table-wrap">
+              <table class="cs-table cs-table--map">
+                <thead><tr><th>Spreadsheet column</th><th>Where it went</th></tr></thead>
+                <tbody>
+                  <tr><td>Date, Time</td><td>Outreach encounter → Date of encounter</td></tr>
+                  <tr><td>Community, Departments</td><td>Set automatically from the staff member's login</td></tr>
+                  <tr><td>Staff Member(s) Involved</td><td>Outreach encounter → Staff involved, auto-filled</td></tr>
+                  <tr><td>Incident Type</td><td>Outreach encounter → Encounter type</td></tr>
+                  <tr><td>Incident Details</td><td>Free-text note</td></tr>
+                  <tr><td>Outlined areas for follow up</td><td>Next steps → Agreed actions</td></tr>
+                  <tr><td>Follow-Up Date</td><td>Next steps → Follow-up date</td></tr>
+                  <tr><td>Status</td><td>Case status, at the top of the client's page</td></tr>
+                  <tr><td>Contact Name, Phone Number, Address</td><td>Client profile, General information tab</td></tr>
+                  <tr><td>Follow-Up Owner</td><td class="is-out">Not in V1, planned as tasks</td></tr>
+                  <tr><td>Victim(s), Accused, Witness(es), Police File #, Community Supports On Scene</td><td>A separate Crisis Response module, built by another team</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <figure class="cs-ph">
+            <img class="cs-round cs-framed" src="assets/images/care-session1.png?v=2" width="1324" height="1110" alt="FigJam board with stakeholder sticky notes placed over the existing Notes screen" loading="lazy" style="width: 100%; height: auto">
+            <figcaption>Session 1: “Could the checklist be associated to a note” shaped the structure.</figcaption>
+          </figure>
+
+          <div class="cs-stack">
+            <h3 class="cs-subtitle">Prototyping with Claude</h3>
+            <div class="cs-text">
+              <p>Claude helped me build a clickable prototype quickly, but its first version didn't match what we had learned.</p>
+            </div>
+            <div class="cs-grid cs-grid--2">
+              <div class="cs-card"><h3>It built a form, not a checklist</h3><p>Every field was required, and Save stayed disabled until everything was filled in. Before testing, I removed the required fields and made Save work as soon as there's a note or one checklist.</p></div>
+              <div class="cs-card"><h3>It was built for a desktop</h3><p>Staff document on a phone, often mid-conversation. I moved the fields into one column, pinned Save to the bottom of the screen, and made each checklist collapsible to keep the page short.</p></div>
+            </div>
+            <figure class="cs-proto">
+              <iframe src="prototype/encounter.html" title="Interactive prototype of the New encounter screen" loading="lazy"></iframe>
+              <figcaption>Interactive prototype. Try it: open the Checklist, add a note, save. Names are fictional. <a href="prototype/encounter.html" target="_blank" rel="noopener">Open full screen ↗</a></figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Research questions</p>
+          <h2 class="cs-title title" data-words>Six questions in, <em>six decisions out</em></h2>
+        </header>
+        <div class="cs-band__body">
+          <!-- Question → what we heard → decision. Colours: cs-qa--dark / --sand / --accent -->
+          <div class="cs-qas">
+            <article class="cs-qa cs-qa--dark" data-appear="rise">
+              <span class="cs-qa__n">01</span>
+              <h3 class="cs-qa__q">Does the checklist fit how staff actually work?</h3>
+              <p class="cs-qa__heard">“Yes, but <em>only if it's fast.</em>”</p>
+              <p class="cs-qa__decision"><b>Decision</b>3 short checklists, mostly dropdowns and checkboxes</p>
+            </article>
+            <article class="cs-qa cs-qa--sand" data-appear="rise">
+              <span class="cs-qa__n">02</span>
+              <h3 class="cs-qa__q">Are the 3 checklists right?</h3>
+              <p class="cs-qa__heard">“<em>Yes.</em>”</p>
+              <p class="cs-qa__decision"><b>Decision</b>Kept Outreach Encounter, Risk Assessment, Next Steps</p>
+            </article>
+            <article class="cs-qa cs-qa--accent" data-appear="rise">
+              <span class="cs-qa__n">03</span>
+              <h3 class="cs-qa__q">“Form” or “Checklist”?</h3>
+              <p class="cs-qa__heard">Staff preferred <em>“Checklist”.</em> “Encounter” was clear.</p>
+              <p class="cs-qa__decision"><b>Decision</b>Named it Checklist, kept Encounter</p>
+            </article>
+            <article class="cs-qa cs-qa--dark" data-appear="rise">
+              <span class="cs-qa__n">04</span>
+              <h3 class="cs-qa__q">How should risk be structured?</h3>
+              <p class="cs-qa__heard">Violence and fire-setting are <em>deal-breakers for facility placement.</em></p>
+              <p class="cs-qa__decision"><b>Decision</b>Replaced a single rating with a risk checklist</p>
+            </article>
+            <article class="cs-qa cs-qa--sand" data-appear="rise">
+              <span class="cs-qa__n">05</span>
+              <h3 class="cs-qa__q">Mandatory or optional?</h3>
+              <p class="cs-qa__heard">“We might only get <em>a 5-minute chat.</em>”</p>
+              <p class="cs-qa__decision"><b>Decision</b>No required fields. The checklist itself is optional</p>
+            </article>
+            <article class="cs-qa cs-qa--accent" data-appear="rise">
+              <span class="cs-qa__n">06</span>
+              <h3 class="cs-qa__q">Is case status needed?</h3>
+              <p class="cs-qa__heard">Yes, and every team must know <em>if a client has passed away.</em></p>
+              <p class="cs-qa__decision"><b>Decision</b>In progress / Active / Closed, plus a global “Passed away” status</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Iteration</p>
+          <h2 class="cs-title title" data-words>Scoping draft vs. <em>after research</em></h2>
+        </header>
+        <div class="cs-band__body cs-stack">
+          <div class="cs-text">
+            <p>I built the checklists from the design system's existing components, in Figma and in code: dropdowns, checkboxes and collapsible panels. Another module already had an “Add section” menu, so I reused it as the Checklist menu. Staff check off the checklists they need, or skip them and just write a note. Research changed Risk Assessment the most.</p>
+          </div>
+          <div class="cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Checklist</th><th>Scoping draft</th><th class="is-after">After research</th></tr></thead>
+              <tbody>
+                <tr><td>Risk Assessment</td><td class="is-before">5 configurable risk domains + one required overall rating (Low → Critical)</td><td>A risk checklist: substance use, safety &amp; facility-fit checkboxes, clinical observations. Nothing required.</td></tr>
+                <tr><td>Next Steps</td><td class="is-before">Recommended steps, responsible person, follow-up date, escalation</td><td>Follow-up date, safety plan completed, agreed actions</td></tr>
+                <tr><td>Outreach Encounter</td><td class="is-before">Date, staff, type, location, notes, engagement level</td><td>Same fields, staff auto-filled</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <blockquote class="cs-insight" data-appear="rise">
+            <p class="cs-insight__label">Key insight</p>
+            <p class="cs-insight__text">A “High” rating alone doesn't tell a treatment facility whether it can safely take someone. <em>The specific markers do.</em></p>
+          </blockquote>
+          <figure class="cs-stage">
+            <div class="cs-stage__card cs-stage__card--desk">
+              <p class="cs-stage__title">Specific markers, not one rating</p>
+              <div class="cs-stage__tags" aria-hidden="true">
+                <span class="cs-stage__tag">Substance use</span>
+                <span class="cs-stage__tag">Clinical observations</span>
+                <span class="cs-stage__tag cs-stage__tag--linked">Facility-fit markers</span>
+              </div>
+              <span class="cs-stage__line" aria-hidden="true"></span>
+              <span class="cs-stage__orb-label" aria-hidden="true">Risk checklist</span>
+              <span class="cs-stage__orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <img class="cs-stage__shot" src="assets/images/care-risk-desktop-v4.png" width="2042" height="1040" alt="Final Risk assessment checklist on desktop with fictional sample data: substance use, frequency of use, safety and facility fit checkboxes with Risk of violence ticked, clinical observations" loading="lazy">
+            </div>
+            <div class="cs-stage__card cs-stage__card--phone">
+              <p class="cs-stage__title">One column on the phone</p>
+              <div class="cs-iphone">
+                <div class="cs-iphone__screen">
+                  <div class="cs-iphone__status" aria-hidden="true">
+                    <span>9:41</span><i class="cs-iphone__island"></i>
+                    <svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="26" y="3" width="15" height="6" rx="1.5"/></svg>
+                  </div>
+                  <img src="assets/images/care-risk-mobile-v3.png" width="700" height="2192" alt="The same Risk assessment checklist on a phone, in one column" loading="lazy">
+                </div>
+              </div>
+            </div>
+            <figcaption>After: markers instead of a rating, on desktop and on the phone staff carry. Sample data is fictional.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cs-band cs-band--dark" data-appear="up">
+        <header class="cs-band__head">
+          <p class="cs-label">Final design</p>
+          <h2 class="cs-title title" data-words>One encounter, <em>two ways in</em></h2>
+        </header>
+        <div class="cs-band__body cs-stack">
+          <div class="cs-text">
+            <p>In a crisis, staff write a quick note and finish the checklist later, in the same dated encounter.</p>
+          </div>
+          <div class="cs-duo">
+            <div class="cs-duo__card">
+              <span class="cs-card__tag">Note-only</span>
+              <h3>Skip the checklist, just write</h3>
+              <p>One field, save, done. For crises and quick check&#8209;ins.</p>
+              <div class="cs-duo__stage">
+                <div class="cs-iphone">
+                  <div class="cs-iphone__screen">
+                    <div class="cs-iphone__status" aria-hidden="true"><span>9:41</span><i class="cs-iphone__island"></i><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="26" y="3" width="15" height="6" rx="1.5"/></svg></div>
+                    <img src="assets/images/care-note-only-v4.png" width="804" height="1626" alt="Phone screen: New encounter with only the note editor in use, Add attachment and Save visible above the keyboard" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-duo__card">
+              <span class="cs-card__tag">Structured</span>
+              <h3>Open the checklist, fill what you can</h3>
+              <p>Three collapsible checklists. Nothing blocks the save.</p>
+              <div class="cs-duo__stage">
+                <div class="cs-iphone">
+                  <div class="cs-iphone__screen">
+                    <div class="cs-iphone__status" aria-hidden="true"><span>9:41</span><i class="cs-iphone__island"></i><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="26" y="3" width="15" height="6" rx="1.5"/></svg></div>
+                    <img src="assets/images/care-structured-v2.png" width="804" height="1995" alt="Phone screen: New encounter with three collapsed checklists and a filled note" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="cs-duo__note"><b>Detail for developers (note-only):</b> once staff start typing, the screen scrolls to the editor and the header moves out of view. Saving returns to the normal view.</p>
+          </div>
+          <figure class="cs-ph">
+            <img class="cs-round cs-framed" src="assets/images/care-history-v3.png" width="2264" height="1820" alt="Encounter history: a saved encounter dated Jan 29, 2026 by Henry Arthur with the Outreach encounter checklist open (date, type, staff, location, engagement), the other two checklists collapsed and the note below, plus search and a date-range filter" loading="lazy" style="width: 100%; height: auto">
+            <figcaption>Saved encounters stay in a dated, searchable history that authorized staff across teams can open.</figcaption>
+          </figure>
+
+          <h3 class="cs-subtitle" data-words>Beyond the checklist</h3>
+          <div class="cs-text">
+            <p>The interview showed three more needs. We shipped all three.</p>
+          </div>
+          <div class="cs-grid">
+            <div class="cs-card"><h3>“Passed away” status</h3><p>It shows in every module, so every team knows to stop outreach. It was the one new pattern I added to the design system, and I designed it end to end.</p></div>
+            <div class="cs-card"><h3>Preferred pronouns</h3><p>Added to the profile so staff don't misgender people.</p></div>
+            <div class="cs-card"><h3>Preferred name</h3><p>Many people don't use their legal name. We reused the existing field.</p></div>
+          </div>
+
+          <div class="cs-stack">
+            <h3 class="cs-subtitle">The “Passed away” flow</h3>
+            <ol class="cs-flow">
+              <li><div class="cs-flow__text"><span class="cs-flow__n">1</span><p>Staff update the status from the client's profile menu.</p></div>
+                <img class="cs-round cs-framed" src="assets/images/care-pa-1.png" width="1134" height="228" alt="Client profile with the more menu open: Archive client, Update client status: passed away" loading="lazy"></li>
+              <li><div class="cs-flow__text"><span class="cs-flow__n">2</span><p>A short confirmation. The date and notes are optional, so it stays quick.</p></div>
+                <img class="cs-round cs-framed" src="assets/images/care-pa-2.png" width="780" height="570" alt="Dialog: Updating client status: passed away, with optional date of passing and notes, Proceed and Cancel" loading="lazy"></li>
+              <li><div class="cs-flow__text"><span class="cs-flow__n">3</span><p>A “Passed away” label appears and the client's pathway is locked.</p></div>
+                <img class="cs-round cs-framed" src="assets/images/care-pa-3.png" width="1134" height="263" alt="Pathway header with a Passed Away label next to the client's name and a locked case status" loading="lazy"></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Impact</p>
+          <h2 class="cs-title title" data-words>What changed <em>after launch</em></h2>
+        </header>
+        <div class="cs-band__body">
+          <div class="cs-text">
+            <p>Teams stopped using their encrypted spreadsheets. Now every encounter is in one record that authorized staff from all teams can see.</p>
+          </div>
+          <!-- Results: two staggered columns, four cards in the case colours, icon tiles at the side -->
+          <div class="cs-results">
+            <div class="cs-results__col">
+              <div class="cs-results__row cs-results__row--end">
+                <span class="cs-results__icon cs-results__icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></span>
+                <div class="cs-result cs-result--sand" data-appear="rise">
+                  <p class="cs-result__num"><span data-roll="1+|2+|3+|4+|5+">5+</span></p>
+                  <p class="cs-result__text">Encrypted spreadsheets replaced by one shared record.</p>
+                </div>
+              </div>
+              <div class="cs-result cs-result--pine" data-appear="rise">
+                <p class="cs-result__num"><span data-roll="5|4|3|2|1|0">0</span></p>
+                <p class="cs-result__text">Required fields, down from 5 required sections where every field was required.</p>
+              </div>
+            </div>
+            <div class="cs-results__col cs-results__col--offset">
+              <div class="cs-result cs-result--mint" data-appear="rise">
+                <p class="cs-result__num"><span data-roll="8–9|7–8|6–7|5–6|4–5">4–5</span><small> min</small></p>
+                <p class="cs-result__text">For a full checklist, timed in production and in Maze task tests, vs ~30 min in the old EMR.</p>
+              </div>
+              <div class="cs-results__row">
+                <div class="cs-result cs-result--sand" data-appear="rise">
+                  <p class="cs-result__num"><small class="cs-result__pre">~</small><span data-roll="6|5|4|3|2">2</span><small> months</small></p>
+                  <p class="cs-result__text">From discovery to production.</p>
+                </div>
+                <span class="cs-results__icon cs-results__icon--pine" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-stack" style="margin-top: 48px">
+            <h3 class="cs-subtitle">What we didn't solve</h3>
+            <div class="cs-grid cs-grid--2">
+              <div class="cs-card"><h3>Small sample</h3><p>We validated with one front-line role. Clinicians and wellness coordinators weren't interviewed before launch.</p></div>
+              <div class="cs-card"><h3>Referral handoffs</h3><p>Staff wanted to refer a client to a colleague, who could accept or decline. We moved this out of V1, so referrals still happen by email.</p></div>
+              <div class="cs-card"><h3>Tasks with an owner and a date</h3><p>The founder wants staff to set future tasks, like in HubSpot, so the next step always has a person and a date. V1 only has a follow-up date.</p></div>
+              <div class="cs-card"><h3>Offline mode</h3><p>Outreach often happens where the signal is weak, but V1 has no offline support, so staff need a connection to save an encounter.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Learnings</p>
+          <h2 class="cs-title title" data-words>What I'd <em>carry forward</em></h2>
+        </header>
+        <div class="cs-band__body">
+          <ul class="cs-rows">
+            <li><h3>Borrow the content, test the structure</h3><p>Grounding every field in the community's own forms let one interview focus on what mattered: how the checklist fits real work.</p></li>
+            <li><h3>Optional is a feature</h3><p>Making the checklist skippable didn't weaken the data. It's what made the tool usable in a crisis.</p></li>
+            <li><h3>In this domain, ethics is a requirement</h3><p>Small details carry real weight here. A preferred name and pronouns mean no one gets misgendered. A “Passed away” status means no team keeps reaching out after someone has died. This wasn't polish. It was part of the job.</p></li>
+          </ul>
+          <p style="margin-top: 48px; font-size: 15px; color: var(--muted)">Module, organization, and participant names are anonymized at the request of the product team.</p>
+        </div>
+      </section>
+
+    </article>
+
+    <nav class="cs-next" aria-label="More work">
+      <a href="works.html">← Back to All Works</a>
+      <a href="ha.html">HeyAuto →</a>
+    </nav>
+
+    <!-- Contact -->
+    <section class="cta">
+      <div class="cta__head">
+        <h2 class="title" data-words>Let's work <em>together</em></h2>
+        <p class="body-lg">Feel free to reach out and always happy to connect!</p>
+      </div>
+      <div class="contact">
+        <a class="contact__row" href="mailto:margarita.levenets43@gmail.com">
+          <span>Email</span>
+          <span class="contact__value">margarita.levenets43@gmail.com<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span>
+        </a>
+        <a class="contact__row" href="https://www.linkedin.com/in/marharyta-levenets" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span class="contact__value">linkedin.com/marharyta-levenets<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="footer__logo" href="index.html">Rita Levenets</a>
+    <p class="footer__copy">© 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>

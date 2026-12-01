@@ -1,0 +1,1199 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Encounters prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: fixed 72px app header, 250px sidebar, content column on a 24px gutter.
+   Single light look on purpose: it mirrors the product screen in Figma. Tokens come
+   from the Design System (tokens.css). */
+:root {
+  /* color primitives */
+  --color-neutral-gray-0: #ffffff;
+  --color-neutral-gray-50: #f9fcff;
+  --color-neutral-gray-100: #f2f6fa;
+  --color-brand-primary-100: #eef9f9;
+  --color-brand-accent-600: #e26d4c;
+  --color-neutral-gray-200: #e5edf5;
+  --color-neutral-gray-300: #c3d0dd;
+  --color-neutral-gray-500: #95a2af;
+  --color-text-general-800: #55606b;
+  --color-text-general-1000: #2f363e;
+  --color-brand-primary-200: #dcf4f6;
+  --color-brand-primary-800: #418384;
+  --color-brand-primary-1000: #1f494a;
+  --color-brand-secondary-300: #dbebed;
+  --color-system-success-100: #eefff9;
+
+  /* semantic */
+  --surface-default: var(--color-neutral-gray-0);
+  --surface-page: var(--color-neutral-gray-50);
+  --surface-muted: var(--color-neutral-gray-200);
+  --border-default: var(--color-neutral-gray-300);
+  --text-primary: var(--color-text-general-1000);
+  --text-secondary: var(--color-text-general-800);
+  --text-placeholder: var(--color-neutral-gray-500);
+  --text-on-action: var(--color-neutral-gray-0);
+  --text-brand: var(--color-brand-primary-1000);
+  --action-primary: var(--color-brand-primary-800);
+  --action-primary-pressed: var(--color-brand-primary-1000);
+  --action-soft: var(--color-brand-secondary-300);
+
+  /* spacing / radius / stroke */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-full: 999px;
+  --stroke-default: 1px;
+
+  /* type */
+  --font-family: "Roboto", system-ui, sans-serif;
+  --type-title-l: 700 24px/40px var(--font-family);
+  --type-title-m: 700 16px/24px var(--font-family);
+  --type-paragraph-m: 400 16px/24px var(--font-family);
+  --type-paragraph-sm: 400 14px/20px var(--font-family);
+  --type-component-16-24-semibold: 600 16px/24px var(--font-family);
+  --type-component-14-18-semibold: 600 14px/18px var(--font-family);
+  --type-component-12-16-semibold: 600 12px/16px var(--font-family);
+  --type-component-14-20-regular: 400 14px/20px var(--font-family);
+
+  --gutter: 24px;
+  --pad-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: var(--type-paragraph-m);
+  -webkit-font-smoothing: antialiased;
+}
+svg { display: block; flex: none; }
+.t-title-l { font: var(--type-title-l); }
+.t-title-m { font: var(--type-title-m); }
+.t-par-m { font: var(--type-paragraph-m); }
+.t-par-sm { font: var(--type-paragraph-sm); }
+.t-semi-16 { font: var(--type-component-16-24-semibold); }
+.t-semi-14 { font: var(--type-component-14-18-semibold); }
+
+/* ---------- App header ---------- */
+.app-header {
+  height: 72px;
+  background: var(--action-primary);
+  color: var(--text-on-action);
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.hdr-left { display: flex; align-items: center; height: 72px; gap: 0; min-width: 0; }
+.hdr-menu { width: 24px; height: 24px; }
+.hdr-logo { width: 111px; height: 38px; margin-left: 46px; object-fit: contain; }
+.hdr-name { margin-left: 32px; white-space: nowrap; }
+.hdr-right { display: flex; align-items: center; gap: 36px; margin-top: 12px; height: 40px; }
+.hdr-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hdr-item .chev { width: 20px; height: 20px; margin-left: -2px; }
+.avatar {
+  width: 40px; height: 40px; border-radius: var(--radius-full);
+  background: var(--color-brand-primary-200); color: var(--text-brand);
+  display: grid; place-items: center;
+}
+
+/* ---------- Shell ---------- */
+.shell { display: flex; align-items: stretch; min-height: calc(100vh - 72px); }
+.sidebar {
+  flex: 0 0 250px; width: 250px;
+  background: var(--surface-default);
+  border-right: var(--stroke-default) solid var(--border-default);
+}
+.nav-group {
+  height: 42px; margin-top: 1px;
+  background: var(--action-primary); color: var(--text-on-action);
+  display: flex; align-items: center; gap: 4px; white-space: nowrap;
+  padding: 0 16px 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.nav-group .grow { flex: 1; }
+.nav-list { border-bottom: var(--stroke-default) solid var(--border-default); }
+.nav-item {
+  height: 40px; display: flex; align-items: center;
+  padding-left: max(44px, env(safe-area-inset-left, 0px)); position: relative;
+  color: var(--text-secondary);
+}
+.nav-item.is-active { color: var(--action-primary); }
+.nav-item.is-active::before {
+  content: ""; position: absolute; left: 24px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--action-primary);
+}
+
+.main { flex: 1; min-width: 0; }
+.pad { padding-left: var(--pad-l); padding-right: var(--pad-r); }
+
+/* ---------- Plan header ---------- */
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; flex-wrap: wrap; }
+.client-name { margin: 0; color: var(--action-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; min-width: 0; overflow-wrap: anywhere; }
+.actions { display: flex; align-items: center; gap: 16px; }
+.btn {
+  height: 40px; border-radius: var(--radius-full);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 17px 0 14px; white-space: nowrap;
+}
+.btn-primary { background: var(--action-primary); color: var(--text-on-action); }
+.btn-soft { background: var(--action-soft); color: var(--text-secondary); width: 50px; padding: 0; }
+.btn-more { width: 24px; padding: 0; margin: 0 8px; color: var(--text-primary); }
+
+.meta { display: flex; flex-wrap: wrap; gap: 0 40px; margin-top: 24px; }
+.meta b { font: var(--type-title-m); }
+.status-row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.status-label { white-space: nowrap; }
+.select {
+  width: 399px; max-width: 100%; height: 40px; flex: 0 1 399px; min-width: 0;
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  background: var(--surface-default);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  margin-top: 40px; height: 51px;
+  background: var(--surface-muted);
+  box-shadow: inset 0 -2px 0 var(--border-default);
+  display: flex; overflow-x: auto; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  height: 51px; padding: 0 32px 2px; display: flex; align-items: center; white-space: nowrap;
+  color: var(--text-secondary); position: relative;
+}
+.tab.is-active { color: var(--action-primary); }
+.tab.is-active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--action-primary);
+}
+
+/* ---------- New encounter ---------- */
+.sec-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sec-title { margin: 0; color: var(--text-secondary); }
+.new-row { margin-top: 31px; }
+.btn-save { background: var(--surface-muted); color: var(--border-default); padding: 0 16px 0 13px; gap: 5px; }
+
+.card {
+  margin-top: 24px; padding: 31px 32px;
+  background: var(--surface-default);
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  box-shadow: 0 16px 32px rgba(47, 54, 62, 0.08);
+}
+.chip {
+  height: 24px; border-radius: var(--radius-full); padding: 0 12px;
+  display: flex; width: fit-content; align-items: center; gap: 6px; border: 0; margin: 0;
+  font-family: inherit; white-space: nowrap;
+}
+.chip-check {
+  background: var(--action-primary); color: var(--text-on-action); cursor: pointer;
+  transition: background-color .15s ease;
+}
+.chip-check:hover { background: var(--action-primary-pressed); }
+.chip-check[aria-expanded="true"] { background: var(--action-primary-pressed); }
+.chip-check:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 3px; }
+.chip-soft { background: var(--action-soft); color: var(--text-primary); }
+
+.editor {
+  margin-top: 16px;
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  background: var(--surface-default); overflow: hidden;
+}
+.toolbar {
+  height: 40px; display: flex; align-items: center; gap: 0;
+  padding: 0 16px 2px; border-bottom: var(--stroke-default) solid var(--border-default);
+  overflow-x: auto; scrollbar-width: none; color: var(--text-secondary);
+}
+.toolbar::-webkit-scrollbar { display: none; }
+.tb-select { display: flex; align-items: center; width: 86px; flex: none; justify-content: space-between; margin-right: 17px; }
+.tb-btn { width: 28px; height: 28px; display: grid; place-items: center; flex: none; }
+.tb-btn.gap { margin-right: 15px; }
+.tb-b { font: 700 16px/1 var(--font-family); }
+.tb-i { font: italic 500 17px/1 Georgia, "Times New Roman", serif; }
+.tb-u { font: 400 16px/1 var(--font-family); text-decoration: underline; text-underline-offset: 2px; }
+.editor-body { min-height: 78px; padding: 14px 16px 16px; }
+.placeholder { color: var(--text-placeholder); }
+.check-wrap { position: relative; width: fit-content; }
+.check-menu {
+  position: absolute; z-index: 5; top: calc(100% + 4px); left: 0;
+  width: 320px; max-width: calc(100vw - 64px);
+  margin: 0; padding: 16px 26px 24px; list-style: none;
+  background: var(--surface-default);
+  border: var(--stroke-default) solid var(--border-default); border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(47, 54, 62, 0.14);
+}
+.check-opt { display: flex; align-items: center; gap: 12px; height: 40px; cursor: pointer; color: var(--text-primary); }
+.check-opt input {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
+  width: 18px; height: 18px; border: 2px solid var(--text-secondary); border-radius: 4px;
+  background: var(--surface-default) center / 12px 12px no-repeat;
+}
+.check-opt input:checked {
+  border-color: var(--action-primary); background-color: var(--action-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.8 2.7L10 3.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.check-opt input:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 2px; }
+/* Outreach encounter form (appears under the Checklist button) */
+.enc-form {
+  margin-top: 16px; padding: 24px;
+  background: var(--color-neutral-gray-100);
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-lg);
+}
+.enc-form.is-collapsed { padding-block: 23px; }
+.ef-hwrap { margin: 0; font: inherit; }
+.ef-head {
+  appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; margin: 0 0 24px; width: 100%;
+  display: flex; align-items: center; gap: 12px; height: 24px; padding: 0 0 15px; box-sizing: content-box;
+  text-align: left; cursor: pointer; font: inherit; color: var(--text-secondary);
+  background: repeating-linear-gradient(90deg, var(--text-placeholder) 0 2px, transparent 2px 5px) left bottom / 100% 1px no-repeat;
+}
+.ef-head[aria-expanded="false"] { margin-bottom: 0; padding-bottom: 0; background: none; }
+.ef-head:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 6px; border-radius: 4px; }
+.ef-title { flex: 1; min-width: 0; }
+.ef-chev { flex: none; margin-right: 14px; color: var(--text-secondary); transition: transform .15s ease; }
+.ef-head[aria-expanded="false"] .ef-chev { transform: rotate(180deg); }
+.ef-ok { color: var(--action-primary); }
+.ef-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 24px; }
+.ef-f { min-width: 0; }
+.ef-l { font: var(--type-component-14-18-semibold); color: var(--text-secondary); margin-bottom: 8px; }
+.ef-in {
+  height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
+  background: var(--surface-default); border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  font: var(--type-paragraph-m); color: var(--text-primary);
+}
+.ef-in .grow { flex: 1; min-width: 0; }
+.ef-in .ph { color: var(--text-placeholder); flex: 1; }
+.ef-in .val { flex: 1; }
+.ef-in svg { color: var(--text-primary); }
+label.ef-l { display: block; }
+.ef-sel { position: relative; }
+.ef-btn { width: 100%; margin: 0; text-align: left; cursor: pointer; color: var(--text-primary); }
+.ef-btn span { flex: 1; min-width: 0; }
+.ef-btn svg { transition: transform .15s ease; }
+.ef-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ef-btn:focus-visible, .ef-in:focus-within { border-color: var(--action-primary); outline: 1px solid var(--action-primary); }
+.ef-in input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; }
+.ef-opts {
+  position: absolute; z-index: 6; top: calc(100% + 4px); left: 0; right: 0;
+  margin: 0; padding: 8px; list-style: none;
+  background: var(--surface-default); border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(47, 54, 62, 0.14);
+}
+.ef-opts li { height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: var(--radius-sm); cursor: pointer; font: var(--type-paragraph-m); color: var(--text-primary); }
+.ef-opts li:hover, .ef-opts li:focus { background: var(--color-neutral-gray-100); outline: none; }
+.ef-opts li[aria-selected="true"] { background: var(--color-brand-primary-100); font-weight: 600; }
+.ef-grid.one { grid-template-columns: minmax(0, 1fr); }
+.ef-ta {
+  display: block; width: 100%; min-height: 88px; padding: 15px 16px; resize: vertical;
+  background: var(--surface-default); border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  font: var(--type-paragraph-m); color: var(--text-primary); outline: 0;
+}
+.ef-ta.short { min-height: 80px; }
+.ef-ta::placeholder { color: var(--text-placeholder); opacity: 1; }
+.ef-ta:focus { border-color: var(--action-primary); outline: 1px solid var(--action-primary); }
+.ef-cbs { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-left: 3px; }
+.ef-cb { display: flex; align-items: center; gap: 12px; height: 24px; cursor: pointer; font: var(--type-paragraph-m); color: var(--text-primary); }
+.ef-cb input {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
+  width: 18px; height: 18px; border: 2px solid var(--text-secondary); border-radius: 4px;
+  background: var(--surface-default) center / 12px 12px no-repeat;
+}
+.ef-cb input:checked {
+  border-color: var(--color-brand-accent-600); background-color: var(--color-brand-accent-600);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.8 2.7L10 3.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ef-cb input:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 2px; }
+.ef-below { margin-top: 12px; }
+.ef-tag {
+  display: inline-flex; align-items: center; gap: 8px; height: 22px; padding: 0 8px;
+  background: var(--color-system-success-100); border-radius: 2px;
+  font: var(--type-component-12-16-semibold); color: var(--text-secondary); white-space: nowrap;
+}
+.attach { margin-top: 16px; }
+
+/* ---------- Encounters list ---------- */
+.list-row { margin-top: 48px; }
+.filters { display: flex; gap: 16px; flex-wrap: wrap; }
+.field {
+  width: 280px; height: 40px; border: var(--stroke-default) solid var(--border-default);
+  border-radius: var(--radius-md); background: var(--surface-default);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px; color: var(--text-placeholder);
+}
+.field svg { color: var(--text-primary); }
+.empty { margin: 24px 0 0; padding-bottom: 48px; }
+
+
+/* ---------- Save button states ---------- */
+.btn-save { border: 0; margin: 0; font-family: inherit; }
+.btn-save:not(:disabled) { background: var(--action-primary); color: var(--text-on-action); cursor: pointer; }
+.btn-save:not(:disabled):hover { background: var(--action-primary-pressed); }
+.btn-save:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 3px; }
+
+.save-actions { display: flex; align-items: center; gap: 12px; }
+.btn-cancel { border: 0; margin: 0; font-family: inherit; padding: 0 20px; cursor: pointer; background: var(--action-soft); color: var(--text-secondary); }
+.btn-cancel:hover { background: var(--color-brand-primary-200); }
+.btn-cancel:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 3px; }
+#form-title:focus { outline: 0; }
+
+/* ---------- Date field ---------- */
+.ef-date { position: relative; cursor: pointer; }
+.ef-date input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* ---------- Note editor ---------- */
+.editor:focus-within { border-color: var(--action-primary); outline: 1px solid var(--action-primary); }
+.editor-body { outline: 0; overflow-wrap: anywhere; }
+.editor-body:empty::before { content: attr(data-placeholder); color: var(--text-placeholder); pointer-events: none; }
+.editor-body ul, .editor-body ol, .enc-note ul, .enc-note ol { margin: 0; padding-left: 24px; }
+.tb-btn[data-cmd] { cursor: pointer; border-radius: var(--radius-sm); }
+.tb-btn[data-cmd]:hover { background: var(--surface-muted); }
+
+/* ---------- Saved encounters ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.enc-list { list-style: none; margin: 24px 0 0; padding: 0 0 48px; display: grid; gap: 32px; }
+.enc-list:empty { display: none; }
+.enc-item { display: grid; grid-template-columns: 175px minmax(0, 1fr); align-items: start; }
+.enc-date { position: relative; padding-top: 11px; color: var(--text-secondary); }
+.enc-ico { position: absolute; left: 127px; top: 12px; color: var(--text-placeholder); }
+.enc-card {
+  min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 16px;
+  background: var(--surface-default);
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  box-shadow: 0 16px 32px rgba(47, 54, 62, 0.08);
+}
+.enc-top { display: flex; align-items: center; gap: 12px; height: 24px; }
+.enc-av { flex: none; color: var(--action-primary); }
+.enc-name { flex: 1; min-width: 0; font: 500 16px/24px var(--font-family); color: var(--text-primary); }
+.enc-acts { display: flex; gap: 16px; }
+.enc-ib {
+  appearance: none; -webkit-appearance: none; margin: 0; padding: 0; border: 0; background: transparent;
+  width: 24px; height: 24px; border-radius: var(--radius-sm); display: grid; place-items: center; cursor: pointer;
+}
+.enc-ib:hover { background: var(--surface-muted); }
+.enc-ib:focus-visible { outline: 2px solid var(--action-primary-pressed); outline-offset: 3px; }
+.enc-edit { color: var(--action-primary); }
+.enc-del { color: var(--text-secondary); }
+.enc-card .enc-form { margin-top: 0; }
+.ef-grid.ef-ro { row-gap: 36px; }
+.ef-ro .ef-l { margin-bottom: 12px; }
+.ef-f.wide { grid-column: 1 / -1; }
+.ef-v { font: var(--type-paragraph-m); color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ef-v.is-empty { color: var(--text-secondary); }
+.enc-note {
+  padding: 16px; background: var(--surface-default);
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-md);
+  color: var(--text-primary); overflow-wrap: anywhere;
+}
+
+.ef-nsel { position: relative; }
+.ef-nsel select {
+  appearance: none; -webkit-appearance: none; flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 28px 0 0;
+  border: 0; outline: 0; background: transparent; font: inherit; color: var(--text-primary); cursor: pointer;
+}
+.ef-nsel svg { position: absolute; right: 16px; pointer-events: none; }
+.enc-edit-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.is-editing .enc-acts { visibility: hidden; }
+.enc-note[contenteditable] { outline: 0; min-height: 56px; }
+.enc-note[contenteditable]:focus { border-color: var(--action-primary); outline: 1px solid var(--action-primary); }
+.enc-note[contenteditable]:empty::before { content: attr(data-placeholder); color: var(--text-placeholder); pointer-events: none; }
+.enc-card .ef-below { margin-top: 12px; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1100px) {
+  .hdr-lbl { display: none; }
+  .hdr-item .chev { display: none; }
+  .hdr-right { gap: 20px; }
+}
+@media (max-width: 900px) {
+  :root { --gutter: 16px; }
+  .enc-item { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .enc-date { padding-top: 0; display: flex; align-items: center; gap: 8px; }
+  .enc-ico { position: static; order: -1; }
+  .sidebar { display: none; }
+  .hdr-logo { margin-left: 16px; }
+  .hdr-name { margin-left: 16px; }
+  .tab { padding: 0 20px; }
+}
+@media (max-width: 560px) {
+  .enc-form { padding: 16px; }
+  .ef-grid { grid-template-columns: minmax(0, 1fr); }
+  .meta { gap: 4px 24px; }
+  .status-row { flex-wrap: wrap; gap: 8px; }
+  .status-row .select { flex: 1 1 100%; }
+  .card, .enc-card { padding: 16px; }
+  .filters, .field { width: 100%; }
+  .filters { flex: 1 1 100%; }
+  .sec-row.list-row { align-items: flex-start; }
+  .hdr-right { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .chip-check, .ef-btn svg, .ef-chev { transition: none; } }
+
+/* ---------- Delete confirmation dialog ---------- */
+.dlg-backdrop { position: fixed; inset: 0; background: rgba(47,54,62,.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+.dlg-backdrop[hidden] { display: none !important; }
+.dlg { background: var(--surface-default); border-radius: var(--radius-lg); padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 12px 32px rgba(47,54,62,.25); display: grid; gap: 12px; }
+.dlg h2 { margin: 0; font: var(--type-title-m); color: var(--text-primary); }
+.dlg p { margin: 0; font: var(--type-paragraph-sm); color: var(--text-secondary); }
+.dlg-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+.dlg-actions button { font: var(--type-component-14-18-semibold); padding: 10px 16px; border-radius: var(--radius-md); cursor: pointer; border: 1px solid var(--border-default); background: var(--surface-default); color: var(--text-primary); }
+.dlg-actions button:focus-visible { outline: 2px solid var(--action-primary); outline-offset: 2px; }
+.dlg-actions .dlg-danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+.dlg-actions .dlg-danger:hover { background: #8c1d18; }
+
+.ef-warn { margin-top: 6px; font: var(--type-component-12-16-semibold); color: #8a4b00; background: #fff4e0; border-radius: var(--radius-sm); padding: 6px 8px; }
+.ef-warn[hidden] { display: none !important; }
+
+/* ---------- Phone: Save pinned to the bottom of the screen ---------- */
+@media (max-width: 560px) {
+  .save-actions {
+    position: fixed; z-index: 50;
+    left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .save-actions #save-btn { width: 100%; height: 48px; box-shadow: 0 8px 24px rgba(47, 54, 62, 0.18); }
+  .main { padding-bottom: 88px; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.2L4.4 15v1.6h15.2V15L18 12.2V9a6 6 0 0 0-6-6zM9.8 18.4a2.2 2.2 0 0 0 4.4 0z" fill="currentColor"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1.9-1.1 1.7" fill="none" stroke="#418384" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#418384"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="18" cy="5.5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.5" r="3"/></g><path d="M8.5 10.6l7-3.8M8.5 13.4l7 3.8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6M3.4 4.2v4.6h4.6M12 7.6V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></g></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 2.5h8l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5z" fill="currentColor"/><path d="M8.5 13h7M8.5 16.5h5" stroke="#e5edf5" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M3.5 6l1.6 1.6L8 4.6M3.5 12.2l1.6 1.6L8 10.8M3.5 18.4L5.1 20 8 17M11 6.5h9.5M11 12.7h9.5M11 18.9h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4.5h18l-7 8.2v6.3l-4 2v-8.3z" fill="currentColor"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6.5h11M10 12h11M10 17.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor" font-family="Roboto, sans-serif" font-size="6.5" font-weight="500"><text x="2.5" y="8.6">1</text><text x="2.5" y="14.1">2</text><text x="2.5" y="19.6">3</text></g></symbol>
+    <symbol id="i-ul" viewBox="0 0 24 24"><path d="M10 6.5h11M10 12h11M10 17.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><circle cx="4.5" cy="6.5" r="1.4"/><circle cx="4.5" cy="12" r="1.4"/><circle cx="4.5" cy="17.5" r="1.4"/></g></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M7 5h11M12.5 5L9.5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 15.5l5 5M20 15.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-updown" viewBox="0 0 24 24"><path d="M12 4.5l-3.6 4.2h7.2zM12 19.5l-3.6-4.2h7.2z" fill="currentColor"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.2 12.4l3.2 3.1 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3.5 8h17v10.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.5 8V6.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V8z" fill="currentColor"/><path d="M7.5 2.8v3.4M16.5 2.8v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="#f2f6fa"><rect x="6.2" y="10.4" width="2.6" height="2.2" rx=".5"/><rect x="10.7" y="10.4" width="2.6" height="2.2" rx=".5"/><rect x="15.2" y="10.4" width="2.6" height="2.2" rx=".5"/><rect x="6.2" y="14.6" width="2.6" height="2.2" rx=".5"/><rect x="10.7" y="14.6" width="2.6" height="2.2" rx=".5"/><rect x="15.2" y="14.6" width="2.6" height="2.2" rx=".5"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-pathways" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.6 12c.9-1.4 2.2-1.9 4.4-1.9s3.5.5 4.4 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.8 15.4h2.2l3.2 1.2h4.3a1.3 1.3 0 0 0 0-2.6H9.6M12.5 17.2l5.2-3.1a1.7 1.7 0 0 1 2.1 2.6l-5.4 4.6H7l-2-.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><circle cx="12" cy="9.4" r="3.4" fill="#fff"/><path d="M5.6 18.2c1.2-2.3 3.6-3.5 6.4-3.5s5.2 1.2 6.4 3.5A9 9 0 0 1 12 21a9 9 0 0 1-6.4-2.8z" fill="#fff"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor"/><path d="M9.5 10v8M12 10v8M14.5 10v8" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M14 2v5h5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="app-header">
+  <div class="hdr-left">
+    <svg class="hdr-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+    <span class="hdr-name t-semi-16">CheckingIn</span>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-item t-semi-14">
+      <svg width="22" height="22" aria-hidden="true"><use href="#i-bell"/></svg>
+      <span class="hdr-lbl">Notifications</span>
+      <svg class="chev" aria-hidden="true"><use href="#i-chev-down"/></svg>
+    </div>
+    <div class="hdr-item t-semi-14">
+      <svg width="22" height="22" aria-hidden="true"><use href="#i-help"/></svg>
+      <span class="hdr-lbl">Help</span>
+      <svg class="chev" aria-hidden="true"><use href="#i-chev-down"/></svg>
+    </div>
+    <div class="avatar t-semi-14" aria-label="Signed in as HA">HA</div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Bridgeway navigation">
+    <div class="nav-group t-par-sm">
+      <svg width="24" height="24" aria-hidden="true"><use href="#i-pathways"/></svg>
+      <span class="grow">Bridgeway</span>
+      <svg width="22" height="22" aria-hidden="true"><use href="#i-chev-up"/></svg>
+    </div>
+    <div class="nav-list">
+      <div class="nav-item t-par-sm">Clients</div>
+      <div class="nav-item is-active t-par-sm">Pathways</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="pad">
+      <div class="title-row">
+        <h1 class="client-name t-title-l">Rivera, Alex Morgan</h1>
+        <div class="actions">
+          <div class="btn btn-primary t-semi-16"><svg width="20" height="20" aria-hidden="true"><use href="#i-share"/></svg>Share</div>
+          <div class="btn btn-soft" aria-label="History"><svg width="24" height="24" aria-hidden="true"><use href="#i-history"/></svg></div>
+          <div class="btn btn-more" aria-label="More"><svg width="24" height="24" aria-hidden="true"><use href="#i-more"/></svg></div>
+        </div>
+      </div>
+
+      <div class="meta t-par-m">
+        <span>Pathway ID: <b>23</b></span>
+        <span>Created on: <b>Jan 29, 2026</b></span>
+        <span>Created by: <b>Henry Arthur</b></span>
+      </div>
+
+      <div class="status-row t-par-m">
+        <span class="status-label">Case status:</span>
+        <div class="select"><span>Active</span><svg width="24" height="24" aria-hidden="true"><use href="#i-chev-down"/></svg></div>
+      </div>
+    </div>
+
+    <div class="tabs t-semi-16" role="tablist" aria-label="Plan sections">
+      <div class="tab" style="padding-left:max(32px, env(safe-area-inset-left, 0px))">Important information</div>
+      <div class="tab is-active">Encounters</div>
+      <div class="tab">Attachments</div>
+    </div>
+
+    <div class="pad">
+      <div class="sec-row new-row">
+        <h2 class="sec-title t-title-l" id="form-title" tabindex="-1">New encounter</h2>
+        <div class="save-actions"><button type="button" class="btn btn-save t-semi-16" id="save-btn" disabled><svg width="24" height="24" aria-hidden="true"><use href="#i-save"/></svg>Save</button></div>
+      </div>
+
+      <section class="card" aria-label="New encounter note">
+        <div class="check-wrap">
+          <button type="button" class="chip chip-check t-semi-14" id="checklist-btn" aria-haspopup="true" aria-expanded="false" aria-controls="check-menu">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-checklist"/></svg>Checklist
+          </button>
+          <ul class="check-menu t-par-m" id="check-menu" role="group" aria-label="Encounter checklist" hidden>
+            <li><label class="check-opt"><input type="checkbox" id="chk-1"><span>Outreach encounter</span></label></li>
+            <li><label class="check-opt"><input type="checkbox" id="chk-2"><span>Risk assessment</span></label></li>
+            <li><label class="check-opt"><input type="checkbox" id="chk-3"><span>Next steps &amp; follow-up</span></label></li>
+          </ul>
+        </div>
+
+        <section class="enc-form" id="enc-form" aria-label="Outreach encounter" hidden>
+          <h3 class="ef-hwrap"><button type="button" class="ef-head" aria-expanded="true" aria-controls="ef-body-1">
+            <svg class="ef-ok" width="16" height="16" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <span class="ef-title t-title-m">Outreach encounter</span>
+            <svg class="ef-chev" width="24" height="24" aria-hidden="true"><use href="#i-chev-up"/></svg>
+          </button></h3>
+          <div id="ef-body-1" class="ef-grid">
+            <div class="ef-f"><label class="ef-l" for="ef-date-1">Date of encounter</label>
+              <div class="ef-in ef-date"><span class="val">Jan 29, 2026</span><input type="date" id="ef-date-1" value="2026-01-29" data-default="2026-01-29"><svg width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg></div></div>
+            <div class="ef-f"><div class="ef-l" id="lbl-type">Encounter type</div>
+              <div class="ef-sel" data-select>
+                <button type="button" class="ef-in ef-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-type val-type"><span class="ph" id="val-type" data-val>Select</span><svg width="20" height="20" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
+                <ul class="ef-opts" role="listbox" aria-labelledby="lbl-type" hidden>
+                  <li role="option" tabindex="-1">In-person</li><li role="option" tabindex="-1">Phone call</li><li role="option" tabindex="-1">Video call</li><li role="option" tabindex="-1">Text message</li>
+                </ul>
+              </div></div>
+            <div class="ef-f"><div class="ef-l">Staff involved</div>
+              <div class="ef-in"><span class="ef-tag">Henry Arthur<svg width="12" height="12" aria-hidden="true"><use href="#i-x"/></svg></span><span class="grow"></span><svg width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#i-chev-down"/></svg></div></div>
+            <div class="ef-f"><label class="ef-l" for="ef-loc">Location</label><div class="ef-in"><input id="ef-loc" type="text" autocomplete="off"></div></div>
+            <div class="ef-f"><div class="ef-l" id="lbl-eng">Engagement level</div>
+              <div class="ef-sel" data-select>
+                <button type="button" class="ef-in ef-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-eng val-eng"><span class="ph" id="val-eng" data-val>Select</span><svg width="20" height="20" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
+                <ul class="ef-opts" role="listbox" aria-labelledby="lbl-eng" hidden>
+                  <li role="option" tabindex="-1">Engaged</li><li role="option" tabindex="-1">Somewhat engaged</li><li role="option" tabindex="-1">Not engaged</li>
+                </ul>
+              </div></div>
+          </div>
+        </section>
+
+        <section class="enc-form" id="enc-form-2" aria-label="Risk assessment" hidden>
+          <h3 class="ef-hwrap"><button type="button" class="ef-head" aria-expanded="true" aria-controls="ef-body-2">
+            <svg class="ef-ok" width="16" height="16" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <span class="ef-title t-title-m">Risk assessment</span>
+            <svg class="ef-chev" width="24" height="24" aria-hidden="true"><use href="#i-chev-up"/></svg>
+          </button></h3>
+          <div id="ef-body-2" class="ef-grid one">
+            <div class="ef-f"><div class="ef-l" id="lbl-sub">Substance use</div>
+              <div class="ef-sel" data-select>
+                <button type="button" class="ef-in ef-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-sub val-sub"><span class="ph" id="val-sub" data-val>Select</span><svg width="20" height="20" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
+                <ul class="ef-opts" role="listbox" aria-labelledby="lbl-sub" hidden>
+                  <li role="option" tabindex="-1">Alcohol</li><li role="option" tabindex="-1">Cannabis</li><li role="option" tabindex="-1">Opioids</li><li role="option" tabindex="-1">Stimulants</li><li role="option" tabindex="-1">Other</li>
+                </ul>
+              </div></div>
+            <div class="ef-f"><label class="ef-l" for="ef-freq">Frequency of use</label>
+              <textarea class="ef-ta" id="ef-freq" placeholder="Notes on frequency and history of use go here."></textarea></div>
+            <div class="ef-f"><div class="ef-l" id="lbl-safety">Safety &amp; facility fit</div>
+              <div class="ef-cbs" role="group" aria-labelledby="lbl-safety">
+                <label class="ef-cb"><input type="checkbox"><span>Risk of violence</span></label>
+                <label class="ef-cb"><input type="checkbox"><span>Risk of fire setting</span></label>
+                <label class="ef-cb"><input type="checkbox"><span>Suicidal ideation</span></label>
+                <label class="ef-cb"><input type="checkbox"><span>Eating disorder</span></label>
+              </div></div>
+            <div class="ef-f"><label class="ef-l" for="ef-clin">Clinical observations</label>
+              <textarea class="ef-ta short" id="ef-clin" placeholder="Detailed notes about complex mental or physical health needs go here."></textarea></div>
+          </div>
+        </section>
+
+        <section class="enc-form" id="enc-form-3" aria-label="Next steps &amp; follow-up" hidden>
+          <h3 class="ef-hwrap"><button type="button" class="ef-head" aria-expanded="true" aria-controls="ef-body-3">
+            <svg class="ef-ok" width="16" height="16" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <span class="ef-title t-title-m">Next steps &amp; follow-up</span>
+            <svg class="ef-chev" width="24" height="24" aria-hidden="true"><use href="#i-chev-up"/></svg>
+          </button></h3>
+          <div id="ef-body-3" class="ef-grid">
+            <div class="ef-f"><label class="ef-l" for="ef-date-2">Follow-up date</label>
+              <div class="ef-in ef-date"><span class="val">Jan 29, 2026</span><input type="date" id="ef-date-2" value="2026-01-29" data-default="2026-01-29"><svg width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+              <div class="ef-cbs ef-below"><label class="ef-cb"><input type="checkbox"><span>Safety plan completed</span></label></div></div>
+            <div class="ef-f"><label class="ef-l" for="ef-actions">Agreed actions</label>
+              <textarea class="ef-ta short" id="ef-actions" placeholder="List agreed actions and next steps go here."></textarea></div>
+          </div>
+        </section>
+
+        <div class="editor">
+          <div class="toolbar" aria-hidden="true">
+            <div class="tb-select t-par-sm"><span>Normal</span><svg width="14" height="14"><use href="#i-updown"/></svg></div>
+            <div class="tb-btn tb-b" data-cmd="bold">B</div>
+            <div class="tb-btn tb-i" data-cmd="italic">I</div>
+            <div class="tb-btn tb-u" data-cmd="underline">U</div>
+            <div class="tb-btn gap"><svg width="22" height="22"><use href="#i-link"/></svg></div>
+            <div class="tb-btn" data-cmd="insertOrderedList"><svg width="22" height="22"><use href="#i-ol"/></svg></div>
+            <div class="tb-btn gap" data-cmd="insertUnorderedList"><svg width="22" height="22"><use href="#i-ul"/></svg></div>
+            <div class="tb-btn" data-cmd="removeFormat"><svg width="22" height="22"><use href="#i-clear"/></svg></div>
+          </div>
+          <div class="editor-body t-par-m" id="editor-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="New note" data-placeholder="Add new note here"></div>
+        </div>
+
+        <div class="chip chip-soft attach t-semi-14"><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>Add attachment</div>
+      </section>
+
+      <div class="sec-row list-row">
+        <h2 class="sec-title t-title-l" id="enc-count">Encounters (0)</h2>
+        <div class="filters t-par-m">
+          <div class="field"><span>Search</span><svg width="22" height="22" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <div class="field"><span>Filter by date range</span><svg width="22" height="22" aria-hidden="true"><use href="#i-funnel"/></svg></div>
+        </div>
+      </div>
+      <p class="empty t-par-m" id="enc-empty">No encounters have been created yet.</p>
+      <ol class="enc-list" id="enc-list" aria-label="Saved encounters"></ol>
+    </div>
+  </main>
+</div>
+
+<div class="dlg-backdrop" id="dlg-backdrop" hidden>
+  <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+    <h2 id="dlg-title">Delete this encounter?</h2>
+    <p id="dlg-desc">This will permanently remove the encounter and everything saved in it. This can't be undone.</p>
+    <div class="dlg-actions">
+      <button type="button" id="dlg-cancel">Cancel</button>
+      <button type="button" class="dlg-danger" id="dlg-confirm">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('checklist-btn');
+  var menu = document.getElementById('check-menu');
+  var selects = [].slice.call(document.querySelectorAll('[data-select]'));
+
+  function setMenu(on) {
+    btn.setAttribute('aria-expanded', String(on));
+    menu.hidden = !on;
+  }
+  function closeSelects(except) {
+    selects.forEach(function (sel) {
+      if (sel === except) return;
+      sel.querySelector('button').setAttribute('aria-expanded', 'false');
+      sel.querySelector('ul').hidden = true;
+    });
+  }
+  function closeAll() { setMenu(false); closeSelects(null); }
+
+  // Checklist dropdown: stays open until a click anywhere else
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    closeSelects(null);
+    setMenu(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  [['chk-1', 'enc-form'], ['chk-2', 'enc-form-2'], ['chk-3', 'enc-form-3']].forEach(function (pair) {
+    var c = document.getElementById(pair[0]);
+    var f = document.getElementById(pair[1]);
+    c.addEventListener('change', function () { f.hidden = !c.checked; update(); });
+  });
+
+  // Form selects
+  selects.forEach(function (sel) {
+    var b = sel.querySelector('button');
+    var list = sel.querySelector('ul');
+    var val = sel.querySelector('[data-val]');
+    var opts = [].slice.call(list.querySelectorAll('[role=option]'));
+
+    function open(on) {
+      closeSelects(sel);
+      b.setAttribute('aria-expanded', String(on));
+      list.hidden = !on;
+      if (on) {
+        var cur = opts.filter(function (o) { return o.getAttribute('aria-selected') === 'true'; })[0] || opts[0];
+        cur.focus();
+      }
+    }
+    function choose(o) {
+      opts.forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
+      val.textContent = o.textContent;
+      val.classList.remove('ph');
+      open(false);
+      b.focus();
+    }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenu(false);
+      open(b.getAttribute('aria-expanded') !== 'true');
+    });
+    list.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var o = e.target.closest('[role=option]');
+      if (o) choose(o);
+    });
+    list.addEventListener('keydown', function (e) {
+      var i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(i - 1, 0)].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i > -1) choose(opts[i]); }
+      else if (e.key === 'Escape') { e.preventDefault(); open(false); b.focus(); }
+      else if (e.key === 'Tab') { open(false); }
+    });
+  });
+
+  // Forms can be collapsed to a single row and reopened from the header
+  [].slice.call(document.querySelectorAll('.enc-form')).forEach(function (f) {
+    var h = f.querySelector('.ef-head');
+    var body = document.getElementById(h.getAttribute('aria-controls'));
+    h.addEventListener('click', function () {
+      var open = h.getAttribute('aria-expanded') === 'true';
+      h.setAttribute('aria-expanded', String(!open));
+      body.hidden = open;
+      f.classList.toggle('is-collapsed', open);
+    });
+  });
+
+
+  // ---- Date fields: native picker, formatted like "Jan 29, 2026"
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DEFAULT_DATE = '2026-01-29';
+  function fmt(iso) {
+    var p = (iso || '').split('-');
+    return p.length === 3 ? MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : '';
+  }
+  var dates = [].slice.call(document.querySelectorAll('.ef-date')).map(function (w) {
+    var inp = w.querySelector('input'), out = w.querySelector('.val');
+    function sync() { var t = fmt(inp.value); out.textContent = t || 'Select date'; out.classList.toggle('ph', !t); }
+    function show() { try { if (inp.showPicker) inp.showPicker(); } catch (_) {} }
+    inp.addEventListener('input', sync);
+    inp.addEventListener('change', sync);
+    inp.addEventListener('click', show);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    return { inp: inp, sync: sync };
+  });
+
+  // ---- Note editor (plain-text paste, simple formatting toolbar)
+  var ed = document.getElementById('editor-body');
+  function edHas() { return ed.textContent.trim() !== '' || !!ed.querySelector('li'); }
+  ed.addEventListener('input', function () { if (!edHas()) ed.innerHTML = ''; update(); });
+  ed.addEventListener('paste', function (e) {
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  });
+  [].forEach.call(document.querySelectorAll('[data-cmd]'), function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { ed.focus(); document.execCommand(b.getAttribute('data-cmd')); update(); });
+  });
+
+  // ---- Save button: active as soon as a form is added or a note has text
+  var save = document.getElementById('save-btn');
+  var chks = ['chk-1', 'chk-2', 'chk-3'].map(function (id) { return document.getElementById(id); });
+  function update() { save.disabled = !(chks.some(function (c) { return c.checked; }) || edHas()); }
+  document.addEventListener('input', update);
+  document.addEventListener('change', update);
+
+  // ---- Soft date check: warns, never blocks the save (the checklist has 0 required fields)
+  function mkWarn(host) {
+    var w = document.createElement('div'); w.className = 'ef-warn'; w.setAttribute('role', 'status'); w.hidden = true;
+    host.appendChild(w); return w;
+  }
+  function checkDates(enc, follow, w) {
+    var bad = !!(enc && follow && follow < enc);
+    w.hidden = !bad;
+    w.textContent = bad ? 'Follow-up date is before the encounter date. Please check it. You can still save.' : '';
+  }
+  var warnMain = mkWarn(document.getElementById('ef-date-2').closest('.ef-f'));
+  function checkMain() { checkDates(val('ef-date-1'), val('ef-date-2'), warnMain); }
+  ['ef-date-1', 'ef-date-2'].forEach(function (id) {
+    var i = document.getElementById(id);
+    i.addEventListener('input', checkMain); i.addEventListener('change', checkMain);
+  });
+
+  // ---- Saving: build the encounter under "Encounters"
+  var list = document.getElementById('enc-list');
+  var countEl = document.getElementById('enc-count');
+  var emptyEl = document.getElementById('enc-empty');
+  var live = document.getElementById('live');
+  var count = 0, uid = 0;
+  var ALLOWED = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, UL: 1, OL: 1, LI: 1, BR: 1, DIV: 1, P: 1 };
+
+  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  function clean(src, dst) {
+    [].slice.call(src.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) dst.appendChild(document.createTextNode(n.nodeValue));
+      else if (n.nodeType === 1) {
+        if (ALLOWED[n.tagName]) { var e = document.createElement(n.tagName.toLowerCase()); clean(n, e); dst.appendChild(e); }
+        else clean(n, dst);
+      }
+    });
+  }
+  function field(label, value, wide) {
+    var f = el('div', 'ef-f' + (wide ? ' wide' : ''));
+    var l = el('div', 'ef-l'); l.textContent = label;
+    var v = el('div', 'ef-v');
+    if (value) v.textContent = value; else { v.textContent = '—'; v.classList.add('is-empty'); }
+    f.appendChild(l); f.appendChild(v);
+    return f;
+  }
+  function buildForm(title, fields, one) {
+    var id = 'sv-' + (++uid);
+    var sec = el('section', 'enc-form is-collapsed');
+    sec.setAttribute('aria-label', title);
+    var h3 = el('h3', 'ef-hwrap');
+    h3.innerHTML = '<button type="button" class="ef-head" aria-expanded="false" aria-controls="' + id + '"><svg class="ef-ok" width="16" height="16" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="ef-title t-title-m"></span><svg class="ef-chev" width="24" height="24" aria-hidden="true"><use href="#i-chev-up"/></svg></button>';
+    h3.querySelector('.ef-title').textContent = title;
+    var body = el('div', 'ef-grid ef-ro' + (one ? ' one' : ''));
+    body.id = id; body.hidden = true;
+    fields.forEach(function (f) { body.appendChild(f); });
+    sec.appendChild(h3); sec.appendChild(body);
+    return sec;
+  }
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function sel(id) { var n = document.getElementById(id); return n.classList.contains('ph') ? '' : n.textContent; }
+
+  function resetForm() {
+    chks.forEach(function (c) { c.checked = false; });
+    [].forEach.call(document.querySelectorAll('.card .enc-form'), function (f) {
+      f.hidden = true; f.classList.remove('is-collapsed');
+      var h = f.querySelector('.ef-head');
+      h.setAttribute('aria-expanded', 'true');
+      document.getElementById(h.getAttribute('aria-controls')).hidden = false;
+    });
+    [].forEach.call(document.querySelectorAll('.card input[type=text], .card textarea'), function (i) { i.value = ''; });
+    [].forEach.call(document.querySelectorAll('.card .ef-cb input'), function (i) { i.checked = false; });
+    selects.forEach(function (s) {
+      var v = s.querySelector('[data-val]'); v.textContent = 'Select'; v.classList.add('ph');
+      [].forEach.call(s.querySelectorAll('[role=option]'), function (o) { o.setAttribute('aria-selected', 'false'); });
+    });
+    dates.forEach(function (d) { d.inp.value = d.inp.getAttribute('data-default'); d.sync(); });
+    checkMain();
+    ed.innerHTML = '';
+    closeAll();
+    update();
+  }
+
+  function collect() {
+    var d = { when: DEFAULT_DATE, f1: null, f2: null, f3: null, note: null };
+    if (chks[0].checked) {
+      d.f1 = { date: val('ef-date-1'), type: sel('val-type'), loc: val('ef-loc'), eng: sel('val-eng') };
+      if (d.f1.date) d.when = d.f1.date;
+    }
+    if (chks[1].checked) {
+      d.f2 = { sub: sel('val-sub'), freq: val('ef-freq'), clin: val('ef-clin'),
+        flags: [].filter.call(document.querySelectorAll('#enc-form-2 .ef-cb input'), function (c) { return c.checked; })
+          .map(function (c) { return c.nextElementSibling.textContent; }) };
+    }
+    if (chks[2].checked) {
+      d.f3 = { date: val('ef-date-2'), plan: document.querySelector('#enc-form-3 .ef-cb input').checked, actions: val('ef-actions') };
+    }
+    if (edHas()) { var t = el('div'); clean(ed, t); d.note = t.innerHTML; }
+    return d;
+  }
+
+  function render(d) {
+    var li = el('li', 'enc-item');
+    li._data = d;
+    li.innerHTML = '<div class="enc-date t-semi-16"><span class="enc-dt"></span><svg class="enc-ico" width="20" height="20" aria-hidden="true"><use href="#i-note"/></svg></div>' +
+      '<article class="enc-card" tabindex="-1"><div class="enc-top"><svg class="enc-av" width="24" height="24" aria-hidden="true"><use href="#i-user-circle"/></svg><span class="enc-name">Henry Arthur</span>' +
+      '<span class="enc-acts"><button type="button" class="enc-ib enc-edit" aria-label="Edit encounter"><svg width="24" height="24" aria-hidden="true"><use href="#i-edit"/></svg></button>' +
+      '<button type="button" class="enc-ib enc-del" aria-label="Delete encounter"><svg width="24" height="24" aria-hidden="true"><use href="#i-trash"/></svg></button></span></div></article>';
+    li.querySelector('.enc-dt').textContent = fmt(d.when);
+    var card = li.querySelector('.enc-card');
+    card.setAttribute('aria-label', 'Encounter, ' + fmt(d.when) + ', Henry Arthur');
+    if (d.f1) card.appendChild(buildForm('Outreach encounter', [
+      field('Date of encounter', fmt(d.f1.date)), field('Encounter type', d.f1.type),
+      field('Staff involved', 'Henry Arthur'), field('Location', d.f1.loc), field('Engagement level', d.f1.eng)
+    ], false));
+    if (d.f2) card.appendChild(buildForm('Risk assessment', [
+      field('Substance use', d.f2.sub), field('Frequency of use', d.f2.freq),
+      field('Safety & facility fit', d.f2.flags.join(', ')), field('Clinical observations', d.f2.clin)
+    ], true));
+    if (d.f3) card.appendChild(buildForm('Next steps & follow-up', [
+      field('Follow-up date', fmt(d.f3.date)), field('Safety plan completed', d.f3.plan ? 'Yes' : 'No'),
+      field('Agreed actions', d.f3.actions, true)
+    ], false));
+    if (d.note) { var n = el('div', 'enc-note t-par-m'); n.innerHTML = d.note; card.appendChild(n); }
+    return li;
+  }
+
+  save.addEventListener('click', function () {
+    if (save.disabled) return;
+    var li = render(collect());
+    list.insertBefore(li, list.firstChild);
+    count++;
+    countEl.textContent = 'Encounters (' + count + ')';
+    emptyEl.hidden = true;
+    live.textContent = 'Encounter saved';
+    resetForm();
+    li.querySelector('.enc-card').focus();
+  });
+
+  // ---- Inline editing: the saved card's own fields become active
+  function optionsOf(valId) {
+    return [].map.call(document.getElementById(valId).closest('[data-select]').querySelectorAll('[role=option]'), function (o) { return o.textContent; });
+  }
+  function wrapField(label, ctrl, id, wide) {
+    var f = el('div', 'ef-f' + (wide ? ' wide' : ''));
+    var l = el(id ? 'label' : 'div', 'ef-l'); l.textContent = label; if (id) l.htmlFor = id;
+    f.appendChild(l); f.appendChild(ctrl);
+    return f;
+  }
+  function mkText(v, id) {
+    var w = el('div', 'ef-in'), i = el('input'); i.type = 'text'; i.id = id; i.value = v || ''; i.autocomplete = 'off';
+    w.appendChild(i); return { node: w, get: function () { return i.value.trim(); } };
+  }
+  function mkArea(v, id, short, ph) {
+    var t = el('textarea', 'ef-ta' + (short ? ' short' : '')); t.id = id; t.value = v || ''; t.placeholder = ph || '';
+    return { node: t, get: function () { return t.value.trim(); } };
+  }
+  function mkSelect(valId, v, id) {
+    var w = el('div', 'ef-in ef-nsel'), s = el('select'); s.id = id;
+    s.add(new Option('Select', ''));
+    optionsOf(valId).forEach(function (t) { s.add(new Option(t, t)); });
+    s.value = v || '';
+    w.appendChild(s);
+    w.insertAdjacentHTML('beforeend', '<svg width="20" height="20" aria-hidden="true"><use href="#i-chev-down"/></svg>');
+    return { node: w, get: function () { return s.value; } };
+  }
+  function mkDate(v, id) {
+    var w = el('div', 'ef-in ef-date'), out = el('span', 'val'), i = el('input');
+    i.type = 'date'; i.id = id; i.value = v || '';
+    function sync() { var t = fmt(i.value); out.textContent = t || 'Select date'; out.classList.toggle('ph', !t); }
+    function show() { try { if (i.showPicker) i.showPicker(); } catch (_) {} }
+    i.addEventListener('input', sync); i.addEventListener('change', sync); i.addEventListener('click', show);
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    w.appendChild(out); w.appendChild(i);
+    w.insertAdjacentHTML('beforeend', '<svg width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg>');
+    sync();
+    return { node: w, get: function () { return i.value; } };
+  }
+  function mkChecks(labels, on, label) {
+    var w = el('div', 'ef-cbs'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', label);
+    var boxes = labels.map(function (t) {
+      var l = el('label', 'ef-cb'), i = el('input'), sp = el('span');
+      i.type = 'checkbox'; i.checked = on.indexOf(t) > -1; sp.textContent = t;
+      l.appendChild(i); l.appendChild(sp); w.appendChild(l);
+      return { i: i, t: t };
+    });
+    return { node: w, get: function () { return boxes.filter(function (b) { return b.i.checked; }).map(function (b) { return b.t; }); } };
+  }
+  function editForm(title, fields, one) {
+    var id = 'sv-' + (++uid);
+    var sec = el('section', 'enc-form'); sec.setAttribute('aria-label', title);
+    var h3 = el('h3', 'ef-hwrap');
+    h3.innerHTML = '<button type="button" class="ef-head" aria-expanded="true" aria-controls="' + id + '"><svg class="ef-ok" width="16" height="16" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="ef-title t-title-m"></span><svg class="ef-chev" width="24" height="24" aria-hidden="true"><use href="#i-chev-up"/></svg></button>';
+    h3.querySelector('.ef-title').textContent = title;
+    var body = el('div', 'ef-grid' + (one ? ' one' : '')); body.id = id;
+    fields.forEach(function (f) { body.appendChild(f); });
+    sec.appendChild(h3); sec.appendChild(body);
+    return sec;
+  }
+
+  function startEdit(li) {
+    var d = li._data, card = li.querySelector('.enc-card'), k = ++uid, g = {};
+    card.classList.add('is-editing');
+    [].slice.call(card.children).forEach(function (c) { if (!c.classList.contains('enc-top')) card.removeChild(c); });
+
+    if (d.f1) {
+      g.date = mkDate(d.f1.date, 'ie-d1-' + k); g.type = mkSelect('val-type', d.f1.type, 'ie-t-' + k);
+      g.loc = mkText(d.f1.loc, 'ie-l-' + k); g.eng = mkSelect('val-eng', d.f1.eng, 'ie-e-' + k);
+      var staff = el('div', 'ef-in'); staff.innerHTML = '<span class="ef-tag"></span>'; staff.firstChild.textContent = 'Henry Arthur';
+      card.appendChild(editForm('Outreach encounter', [
+        wrapField('Date of encounter', g.date.node, 'ie-d1-' + k), wrapField('Encounter type', g.type.node, 'ie-t-' + k),
+        wrapField('Staff involved', staff), wrapField('Location', g.loc.node, 'ie-l-' + k), wrapField('Engagement level', g.eng.node, 'ie-e-' + k)
+      ], false));
+    }
+    if (d.f2) {
+      g.sub = mkSelect('val-sub', d.f2.sub, 'ie-s-' + k);
+      g.freq = mkArea(d.f2.freq, 'ie-f-' + k, false, 'Notes on frequency and history of use go here.');
+      var labs = [].map.call(document.querySelectorAll('#enc-form-2 .ef-cb span'), function (n) { return n.textContent; });
+      g.flags = mkChecks(labs, d.f2.flags, 'Safety & facility fit');
+      g.clin = mkArea(d.f2.clin, 'ie-c-' + k, true, 'Detailed notes about complex mental or physical health needs go here.');
+      card.appendChild(editForm('Risk assessment', [
+        wrapField('Substance use', g.sub.node, 'ie-s-' + k), wrapField('Frequency of use', g.freq.node, 'ie-f-' + k),
+        wrapField('Safety & facility fit', g.flags.node), wrapField('Clinical observations', g.clin.node, 'ie-c-' + k)
+      ], true));
+    }
+    if (d.f3) {
+      g.date2 = mkDate(d.f3.date, 'ie-d2-' + k);
+      g.plan = mkChecks(['Safety plan completed'], d.f3.plan ? ['Safety plan completed'] : [], 'Safety plan');
+      g.act = mkArea(d.f3.actions, 'ie-a-' + k, true, 'List agreed actions and next steps go here.');
+      var left = wrapField('Follow-up date', g.date2.node, 'ie-d2-' + k);
+      var below = el('div', 'ef-below'); below.appendChild(g.plan.node); left.appendChild(below);
+      card.appendChild(editForm('Next steps & follow-up', [left, wrapField('Agreed actions', g.act.node, 'ie-a-' + k)], false));
+    }
+
+    if (d.f1 && d.f3) {
+      var warnEdit = mkWarn(document.getElementById('ie-d2-' + k).closest('.ef-f'));
+      var chkEdit = function () { checkDates(g.date.get(), g.date2.get(), warnEdit); };
+      ['ie-d1-', 'ie-d2-'].forEach(function (p) {
+        var i = document.getElementById(p + k);
+        i.addEventListener('input', chkEdit); i.addEventListener('change', chkEdit);
+      });
+      chkEdit();
+    }
+
+    var note = el('div', 'enc-note t-par-m');
+    note.contentEditable = 'true'; note.setAttribute('role', 'textbox'); note.setAttribute('aria-multiline', 'true');
+    note.setAttribute('aria-label', 'Note'); note.setAttribute('data-placeholder', 'Add new note here');
+    note.innerHTML = d.note || '';
+    note.addEventListener('paste', function (e) {
+      e.preventDefault();
+      document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+    });
+    card.appendChild(note);
+
+    var acts = el('div', 'enc-edit-actions');
+    var cn = el('button', 'btn btn-cancel t-semi-16'); cn.type = 'button'; cn.textContent = 'Cancel';
+    var sv = el('button', 'btn btn-save t-semi-16'); sv.type = 'button';
+    sv.innerHTML = '<svg width="24" height="24" aria-hidden="true"><use href="#i-save"/></svg>Save';
+    acts.appendChild(cn); acts.appendChild(sv); card.appendChild(acts);
+
+    function noteHas() { return note.textContent.trim() !== '' || !!note.querySelector('li'); }
+    function check() { sv.disabled = !(d.f1 || d.f2 || d.f3 || noteHas()); }
+    note.addEventListener('input', function () { if (!noteHas()) note.innerHTML = ''; check(); });
+    check();
+
+    cn.addEventListener('click', function () {
+      var r = render(d); list.replaceChild(r, li); r.querySelector('.enc-card').focus();
+    });
+    sv.addEventListener('click', function () {
+      if (sv.disabled) return;
+      var nd = { when: d.when, f1: null, f2: null, f3: null, note: null };
+      if (d.f1) {
+        nd.f1 = { date: g.date.get(), type: g.type.get(), loc: g.loc.get(), eng: g.eng.get() };
+        nd.when = nd.f1.date || DEFAULT_DATE;
+      }
+      if (d.f2) nd.f2 = { sub: g.sub.get(), freq: g.freq.get(), clin: g.clin.get(), flags: g.flags.get() };
+      if (d.f3) nd.f3 = { date: g.date2.get(), plan: g.plan.get().length > 0, actions: g.act.get() };
+      if (noteHas()) { var t = el('div'); clean(note, t); nd.note = t.innerHTML; }
+      var r = render(nd); list.replaceChild(r, li);
+      live.textContent = 'Encounter updated';
+      r.querySelector('.enc-card').focus();
+    });
+    var first = card.querySelector('input, select, textarea');
+    if (first) first.focus();
+  }
+
+  // Edit / delete buttons on saved encounters
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.enc-ib');
+    if (!b) return;
+    var li = b.closest('.enc-item');
+    if (b.classList.contains('enc-edit')) { startEdit(li); return; }
+    askDelete(li, b);
+  });
+
+  // Confirmation dialog before deleting
+  var dlgBack = document.getElementById('dlg-backdrop');
+  var dlgCancel = document.getElementById('dlg-cancel');
+  var dlgConfirm = document.getElementById('dlg-confirm');
+  var pendingLi = null, pendingBtn = null;
+  function closeDlg() {
+    dlgBack.hidden = true;
+    document.removeEventListener('keydown', dlgKeys, true);
+    if (pendingBtn && document.contains(pendingBtn)) pendingBtn.focus();
+    pendingLi = null; pendingBtn = null;
+  }
+  function dlgKeys(e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeDlg(); return; }
+    if (e.key === 'Tab') {
+      var order = [dlgCancel, dlgConfirm], i = order.indexOf(document.activeElement);
+      e.preventDefault();
+      order[(i + (e.shiftKey ? -1 : 1) + order.length) % order.length].focus();
+    }
+  }
+  function askDelete(li, b) {
+    pendingLi = li; pendingBtn = b;
+    dlgBack.hidden = false;
+    document.addEventListener('keydown', dlgKeys, true);
+    dlgCancel.focus();
+  }
+  dlgCancel.addEventListener('click', function (e) { e.stopPropagation(); closeDlg(); });
+  dlgBack.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === dlgBack) closeDlg(); });
+  dlgConfirm.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var li = pendingLi;
+    if (!li) return closeDlg();
+    var next = li.nextElementSibling || li.previousElementSibling;
+    list.removeChild(li);
+    count--;
+    countEl.textContent = 'Encounters (' + count + ')';
+    emptyEl.hidden = count > 0;
+    live.textContent = 'Encounter deleted';
+    pendingBtn = null;
+    closeDlg();
+    if (next) next.querySelector('.enc-card').focus(); else { countEl.tabIndex = -1; countEl.focus(); }
+  });
+
+  // Saved forms open and close from their header
+  list.addEventListener('click', function (e) {
+    var h = e.target.closest('.ef-head');
+    if (!h) return;
+    var f = h.closest('.enc-form');
+    var body = document.getElementById(h.getAttribute('aria-controls'));
+    var open = h.getAttribute('aria-expanded') === 'true';
+    h.setAttribute('aria-expanded', String(!open));
+    body.hidden = open;
+    f.classList.toggle('is-collapsed', open);
+  });
+
+  // ---- Keep saved encounters across page reloads (this browser only; skipped quietly if storage is blocked)
+  var STORE_KEY = 'bridgeway-encounters-v1';
+  function persist() {
+    try {
+      var all = [].map.call(list.children, function (li) { return li._data; }).filter(Boolean);
+      localStorage.setItem(STORE_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+  function safeNote(html) {
+    var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
+    var t = el('div'); clean(doc.body.firstChild, t); return t.innerHTML;
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (d) {
+        try {
+          if (!d || typeof d !== 'object') return;
+          if (d.f2 && !Array.isArray(d.f2.flags)) d.f2.flags = [];
+          d.note = d.note ? safeNote(String(d.note)) : null;
+          d.when = d.when || DEFAULT_DATE;
+          list.appendChild(render(d)); count++;
+        } catch (_) {}
+      });
+      countEl.textContent = 'Encounters (' + count + ')';
+      emptyEl.hidden = count > 0;
+    } catch (_) {}
+  }
+  restore();
+  new MutationObserver(persist).observe(list, { childList: true });
+
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
+  });
+})();
+</script>
+
+</body></html>

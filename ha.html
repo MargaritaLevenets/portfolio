@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeyAuto Inventory Management — Marharyta Levenets</title>
+  <meta name="description" content="Case study: redesigning the HeyAuto inventory page for car dealerships.">
+  <meta property="og:title" content="HeyAuto Inventory Management — Marharyta Levenets">
+  <meta property="og:description" content="Case study: redesigning the HeyAuto inventory page for car dealerships.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <script>
+    /* Switches the animations on. If main.js never loads, everything is shown anyway. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="page page--navy">
+
+  <!-- Header -->
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="index.html">Rita Levenets</a>
+    <a class="nav__link" href="works.html">Works</a>
+    <a class="nav__link" href="about.html">About me</a>
+  </header>
+
+  <main class="cs" style="--cs: var(--navy)">
+
+    <article class="cs__article">
+
+      <header class="cs-hero">
+        <p class="eyebrow">HeyAuto Inventory Management</p>
+        <h1 class="cs-hero__title display" data-words><em>Effortlessly monitor</em> inventory levels and sales trends</h1>
+        <a class="cs-hero__link" href="https://business.heyauto.com/" target="_blank" rel="noopener">Visit HeyAuto ↗</a>
+      </header>
+      <div class="cs-hero__media cs-hero__media--video" data-appear="hero">
+        <video src="assets/video/heyauto-hero.mp4" autoplay loop muted playsinline aria-label="HeyAuto inventory page walkthrough"></video>
+      </div>
+
+      <section class="cs-info">
+        <div class="cs-info__col">
+          <h2 class="eyebrow">Project summary</h2>
+          <p class="cs-lead">HeyAuto Inventory Management is an advanced online solution designed to empower dealerships by providing real-time inventory monitoring and valuable insights.</p>
+          <dl class="cs-meta">
+            <div><dt>Client</dt><dd>HeyAuto</dd></div>
+            <div><dt>My role</dt><dd>Product Designer</dd></div>
+            <div><dt>Year</dt><dd>2024</dd></div>
+            <div><dt>Industry</dt><dd>SaaS, Inventory Management</dd></div>
+          </dl>
+          <h2 class="eyebrow">What I did</h2>
+          <div class="cs-lead">
+            <p>As the sole Product Designer on this feature, I owned the full design cycle: I ran competitive analysis across dealer tools, identified friction points through 5 moderated user sessions with active car dealers, defined the information hierarchy for the new table layout, and produced wireframes through high-fidelity Figma prototypes ready for developer handoff.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band cs-band--dark" data-appear="up">
+        <header class="cs-band__head">
+          <p class="cs-label">Problem</p>
+          <h2 class="cs-title cs-title--narrow title" data-words>Willing to manage your inventory? <em>Be ready for too many clicks</em></h2>
+        </header>
+        <div class="cs-band__body cs-split">
+          <img class="cs-round" src="assets/images/heyauto-problem.png" width="412" height="345" style="aspect-ratio: 412 / 345" alt="The old HeyAuto inventory table" loading="lazy">
+          <div class="cs-text">
+            <p>Dealers told us the inventory table felt broken. Information was scattered, edit actions required too many clicks, and the interface looked dated compared to competitor tools. In usability sessions, I watched dealers lose track of where they were mid-task, that was the signal I needed to push for a full redesign, not a patch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Solution</p>
+          <h2 class="cs-title title" data-words>No more chaos — <em>meet the new car dealerships' easy-to-view and use inventory page</em></h2>
+        </header>
+        <div class="cs-band__body cs-split cs-split--reverse">
+          <div class="cs-text">
+            <p>I facilitated scoping sessions with the PM and engineering lead to align on an MVP we could ship on time. I defined the design direction, which I named "Clear Design" and led the decisions around layout, hierarchy, and interaction patterns. The four principles I anchored the redesign around:</p>
+            <ul>
+              <li>Clear cards UI</li>
+              <li>More rich &amp; structured inventory information</li>
+              <li>Intuitive and simple behaviors</li>
+              <li>Desktop first -&gt; Given that 80% of our traffic came from desktop devices, and a lot of car dealers use laptops as their first option to browse and manage inventory.</li>
+            </ul>
+          </div>
+          <img class="cs-round" src="assets/images/heyauto-solution.png" width="320" height="443" alt="Redesigned inventory card" loading="lazy">
+        </div>
+      </section>
+
+      <section class="cs-band cs-band--dark cs-gallery" data-appear="up">
+        <p class="cs-label">Intial design</p>
+        <img src="assets/images/heyauto-initial.png" width="2048" height="1024" alt="Initial design of the inventory page" loading="lazy">
+        <p class="cs-label">Final design</p>
+        <img src="assets/images/heyauto-final.png" width="2000" height="1045" alt="Final design of the inventory page" loading="lazy">
+      </section>
+
+      <section class="cs-band">
+        <header class="cs-band__head">
+          <p class="cs-label">Impact</p>
+          <h2 class="cs-title title" data-words>Simplified the process of <em>accessing comprehensive data</em></h2>
+        </header>
+        <div class="cs-band__body">
+          <div class="cs-text">
+            <p>I designed each new feature as an isolated A/B test so we could measure impact independently before merging into the core product. The redesigned inventory page increased task completion rates by <strong>20%</strong>, measured via session recordings in LogRocket. Dealers moved faster, made fewer errors, and support tickets related to inventory navigation dropped noticeably after launch.</p>
+          </div>
+          <ul class="cs-facts cs-facts--single">
+            <li class="cs-facts__stack"><span>As a result, this new search experience redesign was very positive in terms of many aspects, it</span> <strong>increased the critical business metrics as well as the user engagement.</strong></li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+
+    <nav class="cs-next" aria-label="More work">
+      <a href="works.html">← Back to All Works</a>
+      <a href="bg.html">BigGeo →</a>
+    </nav>
+
+    <!-- Contact -->
+    <section class="cta">
+      <div class="cta__head">
+        <h2 class="title" data-words>Let's work <em>together</em></h2>
+        <p class="body-lg">Feel free to reach out and always happy to connect!</p>
+      </div>
+      <div class="contact">
+        <a class="contact__row" href="mailto:margarita.levenets43@gmail.com">
+          <span>Email</span>
+          <span class="contact__value">margarita.levenets43@gmail.com<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span>
+        </a>
+        <a class="contact__row" href="https://www.linkedin.com/in/marharyta-levenets" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span class="contact__value">linkedin.com/marharyta-levenets<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="footer__logo" href="index.html">Rita Levenets</a>
+    <p class="footer__copy">© 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>
