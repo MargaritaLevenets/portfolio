@@ -11,6 +11,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/styles.css">
   <script>
@@ -20,6 +21,7 @@
   </script>
   <script src="js/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/accordion.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -88,18 +90,56 @@
         <p class="eyebrow">My work</p>
         <h2 class="title" data-words>See how I <em>think</em></h2>
       </div>
-      <div class="projects">
-        <a class="project" href="care-checklist.html">
-          <div class="project__cover"><img src="assets/images/care-cover.jpg" width="1600" height="629" alt="An outreach worker filling in the care checklist on a phone, next to the desktop view"></div>
-          <h3 class="project__title" data-words data-dur=".4">From 5+ spreadsheets to one shared encounter record</h3>
+      <div class="acc" data-acc>
+        <a class="acc__item acc__item--care is-open" href="care-checklist.html">
+          <div class="acc__inner">
+            <div class="acc__media"><img src="assets/images/care-cover-v3.jpg" width="3168" height="1344" alt="An outreach worker filling in the care checklist on a phone on the street, next to the desktop view"></div>
+            <div class="acc__shade" aria-hidden="true"></div>
+            <div class="acc__body">
+              <p class="acc__eyebrow">Outreach care platform · 2026</p>
+              <h3 class="acc__title">From 5+ spreadsheets to one shared encounter record</h3>
+              <p class="acc__desc">Care checklists outreach staff can fill out on a phone during a conversation, or skip when someone needs help right away.</p>
+              <div class="acc__foot">
+                <div class="acc__stats"></div>
+                <span class="acc__cta">Read case study <svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18 18 7M9 7h9v9"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="acc__label" aria-hidden="true"><span>Care Checklist</span></div>
         </a>
-        <a class="project" href="ha.html">
-          <div class="project__cover"><img src="assets/images/heyauto-cover-photo.jpg" width="1493" height="587" alt="HeyAuto inventory management screens"></div>
-          <h3 class="project__title" data-words data-dur=".4">Effortlessly monitor inventory levels and sales trends</h3>
+
+        <a class="acc__item acc__item--ha" href="ha.html">
+          <div class="acc__inner">
+            <div class="acc__media"><img src="assets/images/heyauto-cover-photo.jpg" width="1493" height="587" alt="HeyAuto inventory management on a tablet at a car dealership"></div>
+            <div class="acc__shade" aria-hidden="true"></div>
+            <div class="acc__body">
+              <p class="acc__eyebrow">HeyAuto Inventory Management · 2024</p>
+              <h3 class="acc__title">Effortlessly monitor inventory levels and sales trends</h3>
+              <p class="acc__desc">Real-time inventory monitoring for car dealerships. I owned the full design cycle, from 5 moderated sessions with active dealers to hi-fi prototypes ready for handoff.</p>
+              <div class="acc__foot">
+                <div class="acc__stats"></div>
+                <span class="acc__cta">Read case study <svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18 18 7M9 7h9v9"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="acc__label" aria-hidden="true"><span>HeyAuto</span></div>
         </a>
-        <a class="project" href="bg.html">
-          <div class="project__cover"><img src="assets/images/biggeo-cover-photo.jpg" width="1493" height="587" alt="BigGeo Marketplace screens" loading="lazy"></div>
-          <h3 class="project__title" data-words data-dur=".4">Revolutionizing Data Purchases with One-Click Buying</h3>
+
+        <a class="acc__item acc__item--bg" href="bg.html">
+          <div class="acc__inner">
+            <div class="acc__media"><img src="assets/images/biggeo-cover-photo.jpg" width="1493" height="587" alt="BigGeo Marketplace checkout on a laptop"></div>
+            <div class="acc__shade" aria-hidden="true"></div>
+            <div class="acc__body">
+              <p class="acc__eyebrow">BigGeo Marketplace · 2025</p>
+              <h3 class="acc__title">Revolutionizing data purchases with one-click buying</h3>
+              <p class="acc__desc">A “Buy Now” flow for a geospatial data marketplace, designed together with the PM and two developers.</p>
+              <div class="acc__foot">
+                <div class="acc__stats"></div>
+                <span class="acc__cta">Read case study <svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18 18 7M9 7h9v9"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="acc__label" aria-hidden="true"><span>BigGeo</span></div>
         </a>
       </div>
     </section>
@@ -181,7 +221,7 @@
   <!-- Footer -->
   <footer class="footer">
     <a class="footer__logo" href="index.html">Rita Levenets</a>
-    <p class="footer__copy">© 2026</p>
+    <p class="footer__copy">© 2026 · <a class="footer__ds" href="design-system.html">Design system</a></p>
   </footer>
 
 </div>

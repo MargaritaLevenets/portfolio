@@ -1,0 +1,163 @@
+/* ==========================================================================
+   tokens.css — Rita Levenets Design System
+   The single source of truth for every visual decision on this site.
+   Loaded first on every page; base.css, styles.css and case-study.css only
+   reference these variables. Documentation: DESIGN-SYSTEM.md · design-system.html
+
+   Two tiers:
+   1. Primitives — raw values with descriptive names (what it is).
+   2. Semantic   — roles that components use (what it is for).
+   Components should reach for semantic tokens first, primitives second,
+   and literal values only for one-off illustrations (device mockups, gradients).
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Colour primitives ---------------------------------------- */
+  /* Neutrals */
+  --color-cream:    rgb(248, 246, 243);
+  --color-sand:     rgb(235, 233, 228);
+  --color-ink:      rgb(42, 49, 50);
+  --color-slate:    rgb(95, 101, 102);
+  --color-white:    #fff;
+  /* Brand */
+  --color-orange:   rgb(255, 89, 0);
+  /* Case-study palettes — each case study picks one as its accent */
+  --color-navy:     rgb(0, 22, 102);   /* HeyAuto */
+  --color-blue:     rgb(51, 92, 255);  /* HeyAuto link accent */
+  --color-ice:      rgb(202, 220, 252);
+  --color-forest:   rgb(10, 33, 31);   /* BigGeo */
+  --color-charcoal: #292423;
+  --color-sky:      #93D5FF;
+  --color-pine:     #354F45;           /* Care Checklist */
+  --color-mint:     #B9E4C6;
+  --color-lime:     #D8FF85;
+
+  /* Short aliases, used in markup: <main class="cs" style="--cs: var(--forest)"> */
+  --navy: var(--color-navy);
+  --blue-tint: var(--color-ice);
+  --forest: var(--color-forest);
+  --charcoal: var(--color-charcoal);
+  --sky: var(--color-sky);
+  --pine: var(--color-pine);
+  --mint: var(--color-mint);
+  --lime: var(--color-lime);
+
+  /* ---------- 2. Colour — semantic ---------------------------------------- */
+  --bg:      var(--color-cream);   /* page background */
+  --bg-alt:  var(--color-sand);    /* cards, tiles, table headers */
+  --text:    var(--color-ink);     /* body text */
+  --muted:   var(--color-slate);   /* secondary text, nav links */
+  --accent:  var(--color-orange);  /* the one loud colour: italics, links, CTAs */
+  --line:    rgba(10, 32, 30, 0.15); /* hairlines on light surfaces */
+
+  /* Text and lines on dark bands (cream at reduced opacity) */
+  --on-dark-fill:        rgba(248, 246, 243, 0.08);
+  --on-dark-line:        rgba(248, 246, 243, 0.2);
+  --on-dark-line-strong: rgba(248, 246, 243, 0.3);
+  --on-dark-muted:       rgba(248, 246, 243, 0.7);
+  --on-dark-soft:        rgba(248, 246, 243, 0.8);
+
+  /* ---------- 3. Typography ----------------------------------------------- */
+  --serif: "Instrument Serif", "Instrument Serif Placeholder", serif; /* emphasis, numbers */
+  --sans:  "DM Sans", "DM Sans Placeholder", sans-serif;               /* everything else */
+  --inter: "Inter", "Inter Placeholder", sans-serif;                   /* long-form lead */
+
+  /* Size primitives (px values named by size) */
+  --fs-12: 12px;  --fs-13: 13px;  --fs-14: 14px;  --fs-15: 15px;
+  --fs-16: 16px;  --fs-17: 17px;  --fs-18: 18px;  --fs-20: 20px;
+  --fs-22: 22px;  --fs-24: 24px;  --fs-26: 26px;  --fs-28: 28px;
+  --fs-32: 32px;  --fs-36: 36px;  --fs-40: 40px;  --fs-44: 44px;
+  --fs-48: 48px;  --fs-64: 64px;  --fs-72: 72px;  --fs-80: 80px;
+  --fs-88: 88px;  --fs-112: 112px;
+
+  /* Semantic text styles — responsive: they change at the breakpoints below */
+  --type-display: var(--fs-80);  /* page headline        80 / 64 / 42 */
+  --type-title:   var(--fs-64);  /* section headline     64 / 48 / 32 */
+  --type-number:  var(--fs-64);  /* serif metric figure  */
+  --type-body-lg: var(--fs-20);  /* intro paragraphs     20 / 16 / 16 */
+  --type-body:    var(--fs-16);
+  --type-label:   var(--fs-13);  /* eyebrows, uppercase  */
+
+  --leading-none:   1;
+  --leading-tight:  1.2;
+  --leading-snug:   1.3;
+  --leading-normal: 1.4;
+  --leading-relaxed: 1.45;
+
+  --tracking-display: -2px;     /* big headlines and numbers */
+  --tracking-tight:   -0.02em;
+  --tracking-snug:    -0.01em;
+  --tracking-label:   0.21em;   /* uppercase eyebrows */
+
+  /* ---------- 4. Spacing — 8px grid --------------------------------------- */
+  --space-1:   8px;
+  --space-1-5: 12px;
+  --space-2:   16px;
+  --space-2-5: 20px;
+  --space-3:   24px;
+  --space-4:   32px;
+  --space-5:   40px;
+  --space-6:   48px;
+  --space-8:   64px;
+  --space-10:  80px;
+
+  /* Section rhythm (vertical padding between big blocks) */
+  --section-sm: 108px;
+  --section-md: 128px;
+  --section-lg: 208px;
+  --band-inset: 112px;  /* horizontal inset inside case-study bands */
+
+  /* ---------- 5. Radius --------------------------------------------------- */
+  --radius-xs:   4px;   /* focus ring */
+  --radius-sm:   8px;   /* project covers, photos */
+  --radius-md:   12px;  /* icon tiles; media on phones */
+  --radius-lg:   16px;  /* cards, contact rows, tables */
+  --radius-xl:   20px;  /* case-study bands, hero media */
+  --radius-2xl:  24px;
+  --radius-3xl:  32px;  /* manifesto block */
+  --radius-pill: 999px; /* buttons, tags */
+
+  /* ---------- 6. Layout --------------------------------------------------- */
+  --gutter: 76px;          /* page side padding: 76 / 40 / 16 */
+  --width-page: 1440px;
+  --width-article: 1200px;
+  --width-text: 720px;
+  --width-narrow: 500px;
+  /* Breakpoints (CSS variables can't be used in media queries, so these are
+     the agreed values): desktop ≥ 1200px · tablet 810–1199px · phone ≤ 809px */
+
+  /* ---------- 7. Motion --------------------------------------------------- */
+  --dur-fast: 0.3s;   /* colour on hover */
+  --dur-base: 0.4s;   /* background and size changes */
+  --dur-slow: 0.8s;   /* scroll reveals */
+  /* Spring easings (the same curves as the Framer originals). Browsers without
+     linear() fall back to the bezier approximations. */
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-bouncy: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --ease-swap: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0 0%, 0.001 0.5%, 0.0084 1.5%, 0.0283 2.8%, 0.0644 4.4%, 0.1175 6.4%, 0.1859 8.5%, 0.266 10.9%, 0.3532 13.5%, 0.4429 16.3%, 0.5305 19.3%, 0.6128 22.4%, 0.6872 25.8%, 0.7523 29.3%, 0.8076 33%, 0.8533 36.8%, 0.8901 40.8%, 0.9192 45%, 0.9415 49.3%, 0.9584 53.8%, 0.9708 58.4%, 0.9799 63.1%, 0.9863 68%, 0.9908 73%, 0.994 78.1%, 0.9961 83.4%, 0.9975 88.8%, 0.9984 94.3%, 1 100%);
+    --spring-bouncy: linear(0 0%, 0.0009 0.5%, 0.0081 1.5%, 0.0278 2.8%, 0.0645 4.4%, 0.1199 6.4%, 0.1934 8.5%, 0.2819 10.9%, 0.3805 13.5%, 0.4836 16.3%, 0.5856 19.3%, 0.6813 22.4%, 0.7667 25.8%, 0.8393 29.3%, 0.8979 33%, 0.9425 36.8%, 0.9744 40.8%, 0.9955 45%, 1.0078 49.3%, 1.0137 53.8%, 1.0152 58.4%, 1.014 63.1%, 1.0115 68%, 1.0087 73%, 1.006 78.1%, 1.0037 83.4%, 1.0021 88.8%, 1.001 94.3%, 1 100%);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1199.98px) {
+  :root {
+    --gutter: 40px;
+    --type-display: var(--fs-64);
+    --type-title: var(--fs-48);
+    --type-body-lg: var(--fs-16);
+  }
+}
+/* Phone */
+@media (max-width: 809.98px) {
+  :root {
+    --gutter: 16px;
+    --type-display: 42px;
+    --type-title: var(--fs-32);
+  }
+}

@@ -1,6 +1,6 @@
 /* ==========================================================================
    base.css — loaded by every page
-   Fonts, design tokens, and the motion system (word reveals, scroll reveals,
+   Fonts and the motion system (word reveals, scroll reveals,
    page transition). Page layout lives in styles.css / case-study.css.
    ========================================================================== */
 
@@ -53,46 +53,8 @@
   ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0%; size-adjust: 107.89%;
 }
 
-/* ---------- Tokens --------------------------------------------------------- */
-:root {
-  --bg: rgb(248, 246, 243);
-  --bg-alt: rgb(235, 233, 228);
-  --text: rgb(42, 49, 50);
-  --muted: rgb(95, 101, 102);
-  --accent: rgb(255, 89, 0);
-  --line: rgba(10, 32, 30, 0.15);
-
-  /* project accents */
-  --navy: rgb(0, 22, 102);
-  --blue-tint: rgb(202, 220, 252);
-  --forest: rgb(10, 33, 31);
-  --charcoal: #292423;
-  --sky: #93D5FF;
-  --pine: #354F45;
-  --mint: #B9E4C6;
-  --lime: #D8FF85;
-
-  --serif: "Instrument Serif", "Instrument Serif Placeholder", serif;
-  --sans: "DM Sans", "DM Sans Placeholder", sans-serif;
-  --inter: "Inter", "Inter Placeholder", sans-serif;
-
-  /* Page gutter: 76px desktop, 40px tablet, 16px phone */
-  --gutter: 76px;
-
-  /* Spring easings (the same curves as the Framer originals). Browsers without
-     linear() fall back to the bezier approximations. */
-  --spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --spring-bouncy: cubic-bezier(0.3, 1.25, 0.5, 1);
-  --ease-swap: cubic-bezier(0.4, 0, 0.2, 1);
-}
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --spring: linear(0 0%, 0.001 0.5%, 0.0084 1.5%, 0.0283 2.8%, 0.0644 4.4%, 0.1175 6.4%, 0.1859 8.5%, 0.266 10.9%, 0.3532 13.5%, 0.4429 16.3%, 0.5305 19.3%, 0.6128 22.4%, 0.6872 25.8%, 0.7523 29.3%, 0.8076 33%, 0.8533 36.8%, 0.8901 40.8%, 0.9192 45%, 0.9415 49.3%, 0.9584 53.8%, 0.9708 58.4%, 0.9799 63.1%, 0.9863 68%, 0.9908 73%, 0.994 78.1%, 0.9961 83.4%, 0.9975 88.8%, 0.9984 94.3%, 1 100%);
-    --spring-bouncy: linear(0 0%, 0.0009 0.5%, 0.0081 1.5%, 0.0278 2.8%, 0.0645 4.4%, 0.1199 6.4%, 0.1934 8.5%, 0.2819 10.9%, 0.3805 13.5%, 0.4836 16.3%, 0.5856 19.3%, 0.6813 22.4%, 0.7667 25.8%, 0.8393 29.3%, 0.8979 33%, 0.9425 36.8%, 0.9744 40.8%, 0.9955 45%, 1.0078 49.3%, 1.0137 53.8%, 1.0152 58.4%, 1.014 63.1%, 1.0115 68%, 1.0087 73%, 1.006 78.1%, 1.0037 83.4%, 1.0021 88.8%, 1.001 94.3%, 1 100%);
-  }
-}
-@media (max-width: 1199.98px) { :root { --gutter: 40px; } }
-@media (max-width: 809.98px)  { :root { --gutter: 16px; } }
+/* Tokens (colours, type, spacing, radius, motion) live in tokens.css,
+   which every page loads before this file. */
 
 /* ---------- Motion ---------------------------------------------------------
    Everything below only applies when JavaScript is running (html.js), so the
@@ -119,7 +81,7 @@
 
 .js [data-appear] {
   opacity: 0;
-  transition: opacity 0.8s var(--spring), transform 0.8s var(--spring);
+  transition: opacity var(--dur-slow) var(--spring), transform var(--dur-slow) var(--spring);
 }
 .js [data-appear="up"]   { transform: translateY(80px); }
 .js [data-appear="rise"] { transform: translateY(40px); }

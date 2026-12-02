@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System — Rita Levenets</title>
+  <meta name="description" content="The design system behind Rita Levenets' portfolio: tokens for colour, type, spacing, radius and motion, and the components every page is built from.">
+  <meta property="og:title" content="Design System — Rita Levenets">
+  <meta property="og:description" content="Tokens and components that every page of this portfolio is built from.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="index.html">Rita Levenets</a>
+    <a class="nav__link" href="works.html">Works</a>
+    <a class="nav__link" href="about.html">About me</a>
+  </header>
+
+  <main class="ds">
+
+    <!-- Intro -->
+    <section class="ds-hero">
+      <p class="eyebrow">Design system</p>
+      <h1 class="display" data-words>The system behind <em>this site</em></h1>
+      <p class="body-lg">Every page of this portfolio is built from one set of tokens and a small library of components. This page renders them live from the same CSS the site uses, so what you see here is exactly what ships.</p>
+      <nav class="ds-toc" aria-label="Sections">
+        <a href="#architecture">Architecture</a>
+        <a href="#colour">Colour</a>
+        <a href="#type">Typography</a>
+        <a href="#spacing">Spacing</a>
+        <a href="#radius">Radius</a>
+        <a href="#motion">Motion</a>
+        <a href="#components">Components</a>
+        <a href="#usage">In use</a>
+      </nav>
+    </section>
+
+    <div class="ds-facts" data-appear="fade">
+      <div class="ds-fact"><strong>100+</strong><span>design tokens in one file, <code>css/tokens.css</code></span></div>
+      <div class="ds-fact"><strong>800+</strong><span>places in the site's CSS that reference a token instead of a raw value</span></div>
+      <div class="ds-fact"><strong>3</strong><span>breakpoints, with responsive type tokens that resize on their own</span></div>
+      <div class="ds-fact"><strong>0</strong><span>dependencies or build steps: plain CSS custom properties</span></div>
+    </div>
+
+    <!-- Architecture -->
+    <section class="ds-section" id="architecture">
+      <div class="ds-section__head">
+        <h2 class="title">Two tiers of <em>tokens</em></h2>
+        <p>Raw values get a descriptive name once. Components use role-based names, so a change of brand colour or type scale happens in one place and flows into every page.</p>
+      </div>
+      <div class="ds-tiers">
+        <div class="ds-tier"><p class="eyebrow eyebrow--muted">1 · Primitive</p><h3>What it is</h3><p><code>--color-orange</code>, <code>--fs-64</code>, <code>--space-4</code>. The full palette and scales, nothing else.</p></div>
+        <div class="ds-tier"><p class="eyebrow eyebrow--muted">2 · Semantic</p><h3>What it's for</h3><p><code>--accent</code>, <code>--type-title</code>, <code>--on-dark-muted</code>. Roles that can change per breakpoint or per case study.</p></div>
+        <div class="ds-tier"><p class="eyebrow eyebrow--muted">3 · Component</p><h3>Where it's used</h3><p><code>.button</code>, <code>.cs-card</code>, <code>.contact__row</code>. Built only from tokens.</p></div>
+      </div>
+<pre class="ds-code-block">/* tokens.css */
+<b>--color-orange</b>: rgb(255, 89, 0);        /* primitive */
+<b>--accent</b>: var(--color-orange);          /* semantic  */
+
+/* styles.css */
+.button {
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent);               /* component */
+}</pre>
+    </section>
+
+    <!-- Colour -->
+    <section class="ds-section" id="colour">
+      <div class="ds-section__head">
+        <h2 class="title">Warm neutrals, <em>one</em> loud colour</h2>
+        <p>Cream and sand carry the page; ink and slate carry the text. Orange is reserved for emphasis: italics, links and calls to action. Each case study borrows one accent from its product's palette.</p>
+      </div>
+      <p class="eyebrow eyebrow--muted ds-sub">Semantic</p>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--bg)"></div><b>--bg</b><span data-color="--bg">→ cream</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--bg-alt)"></div><b>--bg-alt</b><span data-color="--bg-alt">→ sand</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--text)"></div><b>--text</b><span data-color="--text">→ ink</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--muted)"></div><b>--muted</b><span data-color="--muted">→ slate</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--accent)"></div><b>--accent</b><span data-color="--accent">→ orange</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--line)"></div><b>--line</b><span>hairlines, 15% forest</span></div>
+      </div>
+      <p class="eyebrow eyebrow--muted ds-sub">On dark bands</p>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch__chip ds-swatch__chip--dark" style="--c: var(--on-dark-fill)"></div><b>--on-dark-fill</b><span>cream 8% · cards</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip ds-swatch__chip--dark" style="--c: var(--on-dark-line)"></div><b>--on-dark-line</b><span>cream 20% · dividers</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip ds-swatch__chip--dark" style="--c: var(--on-dark-line-strong)"></div><b>--on-dark-line-strong</b><span>cream 30% · outlines</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip ds-swatch__chip--dark" style="--c: var(--on-dark-muted)"></div><b>--on-dark-muted</b><span>cream 70% · secondary text</span></div>
+      </div>
+      <p class="eyebrow eyebrow--muted ds-sub">Case-study accents</p>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--color-navy)"></div><b>--color-navy</b><span data-color="--color-navy">HeyAuto</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--color-ice)"></div><b>--color-ice</b><span data-color="--color-ice">HeyAuto tint</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--color-forest)"></div><b>--color-forest</b><span data-color="--color-forest">BigGeo</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--color-pine)"></div><b>--color-pine</b><span data-color="--color-pine">Care Checklist</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--color-mint)"></div><b>--color-mint</b><span data-color="--color-mint">Care Checklist tint</span></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="--c: var(--color-sky)"></div><b>--color-sky</b><span data-color="--color-sky">progress, steppers</span></div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="ds-section" id="type">
+      <div class="ds-section__head">
+        <h2 class="title">A sans that works, a serif that <em>feels</em></h2>
+        <p>DM Sans does the reading. Instrument Serif italic marks the one phrase per headline that matters, and sets every number. Fonts are self-hosted, with size-matched fallbacks so nothing jumps while they load.</p>
+      </div>
+      <div class="ds-families">
+        <div class="ds-family"><span class="ds-family__aa" style="font-family: var(--sans)">Aa</span><p><b>DM Sans</b> · <code>--sans</code><br>400, 500, 700. Body, UI, headlines.</p></div>
+        <div class="ds-family"><span class="ds-family__aa" style="font-family: var(--serif); font-style: italic; color: var(--accent)">Aa</span><p><b>Instrument Serif</b> · <code>--serif</code><br>400 and italic. Emphasis and figures.</p></div>
+        <div class="ds-family"><span class="ds-family__aa" style="font-family: var(--inter)">Aa</span><p><b>Inter</b> · <code>--inter</code><br>Variable. Long-form case-study leads.</p></div>
+      </div>
+      <div class="ds-type">
+        <div class="ds-type__row"><div class="ds-type__meta"><b>Display</b><code>--type-display</code><span>80 / 64 / 42 · .display</span></div><p class="display">Product Designer <em>who cares</em></p></div>
+        <div class="ds-type__row"><div class="ds-type__meta"><b>Title</b><code>--type-title</code><span>64 / 48 / 32 · .title</span></div><p class="title">See how I <em>think</em></p></div>
+        <div class="ds-type__row"><div class="ds-type__meta"><b>Number</b><code>--type-number</code><span>64 serif · .stat__value</span></div><p class="stat__value">5+ years</p></div>
+        <div class="ds-type__row"><div class="ds-type__meta"><b>Body large</b><code>--type-body-lg</code><span>20 / 16 / 16 · .body-lg</span></div><p class="body-lg">Feel free to reach out and always happy to connect!</p></div>
+        <div class="ds-type__row"><div class="ds-type__meta"><b>Body</b><code>--type-body</code><span>16 · default</span></div><p>Real-time inventory monitoring for car dealerships, from moderated sessions with active dealers to hi-fi prototypes ready for handoff.</p></div>
+        <div class="ds-type__row"><div class="ds-type__meta"><b>Label</b><code>--type-label</code><span>13 · tracking 0.21em · .eyebrow</span></div><p class="eyebrow">Case study · 2026</p></div>
+      </div>
+    </section>
+
+    <!-- Spacing -->
+    <section class="ds-section" id="spacing">
+      <div class="ds-section__head">
+        <h2 class="title">An <em>8px</em> grid</h2>
+        <p>Component spacing steps along an 8px grid, with half steps (12, 20) for tight UI. Big blocks are separated by three section rhythms, and the page gutter shrinks from 76 to 40 to 16px.</p>
+      </div>
+      <div class="ds-scale">
+        <div class="ds-scale__row"><code>--space-1</code><span>8px</span><div class="ds-scale__bar" style="--v: var(--space-1)"></div></div>
+        <div class="ds-scale__row"><code>--space-1-5</code><span>12px</span><div class="ds-scale__bar" style="--v: var(--space-1-5)"></div></div>
+        <div class="ds-scale__row"><code>--space-2</code><span>16px</span><div class="ds-scale__bar" style="--v: var(--space-2)"></div></div>
+        <div class="ds-scale__row"><code>--space-2-5</code><span>20px</span><div class="ds-scale__bar" style="--v: var(--space-2-5)"></div></div>
+        <div class="ds-scale__row"><code>--space-3</code><span>24px</span><div class="ds-scale__bar" style="--v: var(--space-3)"></div></div>
+        <div class="ds-scale__row"><code>--space-4</code><span>32px</span><div class="ds-scale__bar" style="--v: var(--space-4)"></div></div>
+        <div class="ds-scale__row"><code>--space-5</code><span>40px</span><div class="ds-scale__bar" style="--v: var(--space-5)"></div></div>
+        <div class="ds-scale__row"><code>--space-6</code><span>48px</span><div class="ds-scale__bar" style="--v: var(--space-6)"></div></div>
+        <div class="ds-scale__row"><code>--space-8</code><span>64px</span><div class="ds-scale__bar" style="--v: var(--space-8)"></div></div>
+        <div class="ds-scale__row"><code>--space-10</code><span>80px</span><div class="ds-scale__bar" style="--v: var(--space-10)"></div></div>
+        <div class="ds-scale__row"><code>--section-sm</code><span>108px</span><div class="ds-scale__bar" style="--v: var(--section-sm)"></div></div>
+        <div class="ds-scale__row"><code>--section-md</code><span>128px</span><div class="ds-scale__bar" style="--v: var(--section-md)"></div></div>
+        <div class="ds-scale__row"><code>--section-lg</code><span>208px</span><div class="ds-scale__bar" style="--v: var(--section-lg)"></div></div>
+      </div>
+    </section>
+
+    <!-- Radius -->
+    <section class="ds-section" id="radius">
+      <div class="ds-section__head">
+        <h2 class="title">Soft, never <em>bubbly</em></h2>
+        <p>Radius grows with the size of the surface: small for photos, medium for cards, large for full-width bands. Media drops one step on phones.</p>
+      </div>
+      <div class="ds-radii">
+        <div class="ds-radius"><div class="ds-radius__box" style="--r: var(--radius-sm)"></div><code>--radius-sm</code><span>8 · covers, photos</span></div>
+        <div class="ds-radius"><div class="ds-radius__box" style="--r: var(--radius-md)"></div><code>--radius-md</code><span>12 · icon tiles</span></div>
+        <div class="ds-radius"><div class="ds-radius__box" style="--r: var(--radius-lg)"></div><code>--radius-lg</code><span>16 · cards, rows</span></div>
+        <div class="ds-radius"><div class="ds-radius__box" style="--r: var(--radius-xl)"></div><code>--radius-xl</code><span>20 · bands, media</span></div>
+        <div class="ds-radius"><div class="ds-radius__box" style="--r: var(--radius-3xl)"></div><code>--radius-3xl</code><span>32 · manifesto</span></div>
+        <div class="ds-radius"><div class="ds-radius__box" style="--r: var(--radius-pill)"></div><code>--radius-pill</code><span>999 · buttons, tags</span></div>
+      </div>
+    </section>
+
+    <!-- Motion -->
+    <section class="ds-section" id="motion">
+      <div class="ds-section__head">
+        <h2 class="title">Motion with a <em>spring</em></h2>
+        <p>Spring curves are written with CSS <code>linear()</code>, with bezier fallbacks for older browsers. Every animation turns off under <code>prefers-reduced-motion</code>, and content stays readable without JavaScript. Hover a card to play its curve.</p>
+      </div>
+      <div class="ds-motion">
+        <div class="ds-ease" tabindex="0" style="--e: var(--spring)"><code>--spring</code><div class="ds-ease__track"><span class="ds-ease__dot"></span></div><p>Default. Reveals, colour changes, hovers.</p></div>
+        <div class="ds-ease" tabindex="0" style="--e: var(--spring-bouncy)"><code>--spring-bouncy</code><div class="ds-ease__track"><span class="ds-ease__dot"></span></div><p>A small overshoot for playful moments: buttons, cover zoom.</p></div>
+        <div class="ds-ease" tabindex="0" style="--e: var(--ease-swap)"><code>--ease-swap</code><div class="ds-ease__track"><span class="ds-ease__dot"></span></div><p>Neutral, for content swaps like the rotating hero line.</p></div>
+      </div>
+      <p class="ds-note">Durations: <code>--dur-fast</code> 0.3s · <code>--dur-base</code> 0.4s · <code>--dur-slow</code> 0.8s</p>
+    </section>
+
+    <!-- Components -->
+    <section class="ds-section" id="components">
+      <div class="ds-section__head">
+        <h2 class="title">Components, <em>live</em></h2>
+        <p>These are not screenshots. Each specimen uses the same class names as the pages, so it updates whenever a token changes.</p>
+      </div>
+      <div class="ds-specimens">
+        <div class="ds-specimen">
+          <div class="ds-specimen__stage"><a class="button" href="#components">Back to home</a></div>
+          <div class="ds-specimen__info"><b>Button</b><span>.button · accent fill, pill radius, bouncy scale on hover</span></div>
+        </div>
+        <div class="ds-specimen">
+          <div class="ds-specimen__stage"><div class="section-head"><p class="eyebrow">My work</p><h3 class="title">See how I <em>think</em></h3></div></div>
+          <div class="ds-specimen__info"><b>Section heading</b><span>.section-head · .eyebrow + .title with a serif accent word</span></div>
+        </div>
+        <div class="ds-specimen ds-specimen--wide">
+          <div class="ds-specimen__stage">
+            <div class="contact">
+              <a class="contact__row" href="#components"><span>Email</span><span class="contact__value">hello@example.com<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span></a>
+              <a class="contact__row" href="#components"><span>LinkedIn</span><span class="contact__value">linkedin.com/in/example<span class="contact__arrow" aria-hidden="true"><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 18 7M9 7h9v9"/></svg></span></span></a>
+            </div>
+          </div>
+          <div class="ds-specimen__info"><b>Contact row</b><span>.contact__row · hover inverts to slate and slides an arrow in</span></div>
+        </div>
+        <div class="ds-specimen">
+          <div class="ds-specimen__stage">
+            <figure class="testimonial">
+              <blockquote>Took ownership of <mark>complex flows</mark> and worked closely with engineering to see them through.</blockquote>
+              <figcaption><p class="testimonial__name">Name Surname</p><p class="testimonial__role">Role, Company</p></figcaption>
+            </figure>
+          </div>
+          <div class="ds-specimen__info"><b>Testimonial</b><span>.testimonial · sand card, accent highlight</span></div>
+        </div>
+        <div class="ds-specimen">
+          <div class="ds-specimen__stage"><div class="promise promise--orange">Clarity first</div></div>
+          <div class="ds-specimen__info"><b>Promise tile</b><span>.promise · four colour variants: sand, orange, slate, blue</span></div>
+        </div>
+        <div class="ds-specimen">
+          <div class="ds-specimen__stage" style="--cs: var(--color-forest)">
+            <ul class="cs-facts cs-facts--single">
+              <li><span>Purchases completed in</span> <strong>minutes</strong></li>
+              <li><strong>Fewer</strong> <span>support contacts</span></li>
+            </ul>
+          </div>
+          <div class="ds-specimen__info"><b>Impact facts</b><span>.cs-facts · serif figure + label, hairline dividers</span></div>
+        </div>
+        <div class="ds-specimen">
+          <div class="ds-specimen__stage ds-specimen__stage--dark">
+            <div class="cs-band--dark" style="width: 100%; background: none;">
+              <div class="cs-card"><p class="cs-card__tag">Finding</p><h3>It was built for a desktop</h3><p>Staff document on a phone, often mid-conversation.</p></div>
+            </div>
+          </div>
+          <div class="ds-specimen__info"><b>Card on a dark band</b><span>.cs-card inside .cs-band--dark · switches to on-dark tokens automatically</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usage -->
+    <section class="ds-section" id="usage">
+      <div class="ds-section__head">
+        <h2 class="title">Where it's <em>used</em></h2>
+        <p>Each case study sets a single accent, <code>style="--cs: var(--forest)"</code>, and the shared components repaint themselves. The HeyAuto page goes further and remaps the text tokens to navy for a monochrome look.</p>
+      </div>
+      <table class="ds-usage">
+        <thead><tr><th>Page</th><th>Accent</th><th>Components</th></tr></thead>
+        <tbody>
+          <tr><td><a href="index.html">Home</a></td><td>--accent</td><td>display, stats, manifesto, section heads, testimonials, contact rows</td></tr>
+          <tr><td><a href="care-checklist.html">Care Checklist</a></td><td>--pine + --mint</td><td>bands, cards, stepper, tables, result tiles, facts</td></tr>
+          <tr><td><a href="ha.html">HeyAuto</a></td><td>--navy (monochrome)</td><td>bands, split media, gallery, facts</td></tr>
+          <tr><td><a href="bg.html">BigGeo</a></td><td>--forest</td><td>bands, split media, gallery, facts</td></tr>
+          <tr><td><a href="about.html">About me</a></td><td>--navy + --blue-tint</td><td>promise tiles, collage</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="footer__logo" href="index.html">Rita Levenets</a>
+    <p class="footer__copy">© 2026 · <a class="footer__ds" href="design-system.html">Design system</a></p>
+  </footer>
+
+</div>
+<script>
+  /* Show the resolved value of each colour token next to its swatch */
+  (function () {
+    var probe = document.createElement('i');
+    document.body.appendChild(probe);
+    document.querySelectorAll('[data-color]').forEach(function (el) {
+      probe.style.color = 'var(' + el.getAttribute('data-color') + ')';
+      var m = getComputedStyle(probe).color.match(/\d+/g);
+      if (!m) return;
+      var hex = '#' + m.slice(0, 3).map(function (n) { return (+n).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+      el.textContent = hex + (el.textContent ? ' · ' + el.textContent.replace(/^→\s*/, '') : '');
+    });
+    probe.remove();
+  })();
+</script>
+</body>
+</html>
