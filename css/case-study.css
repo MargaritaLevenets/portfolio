@@ -664,8 +664,9 @@
 }
 
 /* ---------- Monochrome navy page (HeyAuto) ---------------------------------
-   Repaints every text/line token on the page in the accent navy:
-   <div class="page page--navy">
+   Repaints every text/line token inside the case-study article in navy.
+   Header, next-case nav, contact block and footer stay site-default:
+   <article class="cs__article page--navy">
    --------------------------------------------------------------------------- */
 .page--navy {
   --text: var(--navy);
