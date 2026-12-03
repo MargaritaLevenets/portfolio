@@ -1196,4 +1196,61 @@ label.ef-l { display: block; }
 })();
 </script>
 
+<script>
+/* Embedded in the case study: the iframe grows to the content height, so the prototype
+   never scrolls inside the page (on iOS a scrolling frame traps the finger at its end).
+   On phones Save stays pinned to the bottom of the visitor's screen: the frame is now
+   taller than the screen, so its position follows the page scroll. */
+(function () {
+  var frame;
+  try { frame = window.frameElement; } catch (_) { return; }
+  if (!frame) return;
+  var parent = window.parent;
+  var root = document.documentElement;
+  root.classList.add('is-fit');
+  frame.scrolling = 'no';
+  var save = document.querySelector('.save-actions');
+  var phone = window.matchMedia('(max-width: 560px)');
+  var raf = 0;
+  function pinSave() {
+    raf = 0;
+    if (!save) return;
+    if (!phone.matches) { save.style.top = ''; return; }
+    var r = frame.getBoundingClientRect();
+    var h = save.offsetHeight, pageH = document.body.scrollHeight;
+    var visibleBottom = Math.min(parent.innerHeight - r.top, pageH);
+    save.style.top = Math.max(0, visibleBottom - 16 - h) + 'px';
+  }
+  function queuePin() { if (!raf) raf = requestAnimationFrame(pinSave); }
+  function fit() {
+    frame.style.height = Math.ceil(Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height)) + 'px';
+    queuePin();
+  }
+  new ResizeObserver(fit).observe(document.body);
+  parent.addEventListener('scroll', queuePin, { passive: true });
+  parent.addEventListener('resize', queuePin);
+  phone.addEventListener('change', queuePin);
+  fit();
+
+  // The frame is taller than the screen, so centre the delete dialog in the part the visitor can see
+  var dlgBack = document.getElementById('dlg-backdrop');
+  if (dlgBack) new MutationObserver(function () {
+    var dlg = dlgBack.firstElementChild;
+    if (dlgBack.hidden || !root.classList.contains('is-fit')) { dlgBack.style.alignItems = ''; dlg.style.marginTop = ''; return; }
+    var r = frame.getBoundingClientRect();
+    var top = Math.max(0, -r.top), bottom = Math.min(r.height, window.parent.innerHeight - r.top);
+    dlgBack.style.alignItems = 'flex-start';
+    dlg.style.marginTop = Math.max(0, (top + bottom) / 2 - dlg.offsetHeight / 2 - 16) + 'px';
+  }).observe(dlgBack, { attributes: true, attributeFilter: ['hidden'] });
+})();
+</script>
+<style>
+.is-fit, .is-fit body { overflow: hidden; }
+.is-fit .shell { min-height: 0; }
+@media (max-width: 560px) {
+  .is-fit body { position: relative; }
+  .is-fit .save-actions { position: absolute; bottom: auto; }
+}
+</style>
+
 </body></html>
