@@ -405,10 +405,22 @@
 
 /* Embedded interactive prototype */
 .cs-proto iframe { display: block; width: 100%; height: 900px; border: 0; border-radius: var(--radius-xl); background: #fff; }
-.cs-proto figcaption { margin-top: var(--space-1-5); font-size: var(--fs-15); line-height: var(--leading-normal); color: var(--on-dark-muted); }
+.cs-proto { position: relative; }
+/* caption as an outlined pill, like the stage tags */
+.cs-proto figcaption {
+  width: fit-content; margin-top: var(--space-2); padding: 7px var(--space-2);
+  border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08);
+  font-size: var(--fs-15); line-height: var(--leading-tight); color: #fff;
+}
 .cs-proto figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .cs-proto figcaption a:hover { color: var(--accent); }
-@media (max-width: 809.98px) { .cs-proto iframe { height: max(640px, calc(100lvh - 60px)); border-radius: var(--radius-md); } }
+/* dashed connector from the caption to the prototype's Checklist button, drawn by js/main.js */
+.cs-proto__link { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
+.cs-proto__link path { fill: none; stroke-width: 1.5; stroke-dasharray: 4 4; }
+@media (max-width: 809.98px) {
+  .cs-proto iframe { height: max(640px, calc(100lvh - 60px)); border-radius: var(--radius-md); }
+  .cs-proto figcaption { border-radius: var(--radius-lg, 18px); line-height: var(--leading-normal); }
+}
 
 /* Tables inside dark bands */
 .cs-band--dark .cs-table-wrap { border-color: var(--on-dark-line); }

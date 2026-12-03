@@ -196,5 +196,53 @@
     });
   });
 
+  /* ---------- Prototype caption → Checklist button connector ------------------- */
+  /* Dashed line from the caption pill, up the band's margin left of the prototype, and
+     across to the Checklist button. The button moves with screen width and content, so
+     the path is measured from the live layout and redrawn when anything resizes. */
+  each('.cs-proto', function (fig) {
+    var frame = fig.querySelector('iframe');
+    var cap = fig.querySelector('figcaption');
+    var svg = fig.querySelector('.cs-proto__link');
+    var band = fig.closest('.cs-band');
+    if (!frame || !cap || !svg || !band) return;
+    var path = svg.querySelector('path');
+    var grad = svg.querySelector('linearGradient');
+    var queued = 0;
+
+    function draw() {
+      queued = 0;
+      var doc, btn;
+      try { doc = frame.contentDocument; btn = doc && doc.getElementById('checklist-btn'); } catch (_) {}
+      var f = fig.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+      var gutter = fr.left - band.getBoundingClientRect().left;
+      if (!btn || gutter < 20 || !btn.offsetWidth) { svg.style.display = 'none'; return; }
+      svg.style.display = '';
+      svg.setAttribute('width', Math.ceil(f.width)); svg.setAttribute('height', Math.ceil(f.height));
+      var b = btn.getBoundingClientRect(), c = cap.getBoundingClientRect();
+      var left = fr.left - f.left;                    // prototype's left edge, in figure space
+      var xg = left - gutter / 2;                      // vertical run, mid-margin
+      var y0 = c.top - f.top + c.height / 2;           // caption's middle
+      var yb = fr.top - f.top + b.top + b.height / 2;  // button's middle
+      var x0 = c.left - f.left, xb = left + b.left - 6, r = 12;
+      path.setAttribute('d', 'M' + x0 + ' ' + y0 + 'H' + (xg + r) + 'Q' + xg + ' ' + y0 + ' ' + xg + ' ' + (y0 - r) +
+        'V' + (yb + r) + 'Q' + xg + ' ' + yb + ' ' + (xg + r) + ' ' + yb + 'H' + xb);
+      // white over the dark band, the prototype's own teal once the line enters the light screen
+      grad.setAttribute('x1', left - 1); grad.setAttribute('x2', left);
+      grad.lastElementChild.setAttribute('stop-color', getComputedStyle(btn).backgroundColor);
+    }
+    function queue() { if (!queued) queued = requestAnimationFrame(draw); }
+
+    var ro = window.ResizeObserver ? new ResizeObserver(queue) : null;
+    function hook() {
+      queue();
+      try { if (ro && frame.contentDocument.body) ro.observe(frame.contentDocument.body); } catch (_) {}
+    }
+    if (ro) ro.observe(fig);
+    frame.addEventListener('load', hook);
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') hook();
+    window.addEventListener('resize', queue);
+  });
+
   window.__siteReady = true;
 })();
