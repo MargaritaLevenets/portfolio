@@ -61,6 +61,20 @@
     each('[data-words], [data-appear]', function (el) { el.classList.add('is-in'); });
   }
 
+  /* ---------- Marker highlight in testimonials ------------------------------ */
+  if ('IntersectionObserver' in window) {
+    var marker = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-marked');
+        marker.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -25% 0px', threshold: 1 });
+    each('.testimonial mark', function (el) { marker.observe(el); });
+  } else {
+    each('.testimonial mark', function (el) { el.classList.add('is-marked'); });
+  }
+
   /* ---------- Rotating phrase ---------------------------------------------- */
   each('[data-rotate]', function (el) {
     var items = el.children;
