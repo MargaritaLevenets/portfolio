@@ -8,6 +8,7 @@
 
 .ds-hero { padding: var(--section-md) 0 var(--space-10); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
 .ds-hero .body-lg { max-width: var(--width-text); margin-top: var(--space-2); color: var(--muted); }
+.ds-hero__cta { margin-top: var(--space-3); }
 
 /* Jump links */
 .ds-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); margin-top: var(--space-4); }
