@@ -33,13 +33,13 @@
     <a class="nav__link" href="about.html">About me</a>
   </header>
 
-  <main class="cs" style="--cs: var(--navy)">
+  <main class="cs cs--wide cs--full-text" style="--cs: var(--navy); --mint: #D6E0FF">
 
     <article class="cs__article page--navy">
 
       <header class="cs-hero">
         <p class="eyebrow">HeyAuto Inventory Management</p>
-        <h1 class="cs-hero__title display" data-words><em>Effortlessly monitor</em> inventory levels and sales trends</h1>
+        <h1 class="cs-hero__title cs-hero__title--wide display" data-words>Redesigning the<br> inventory page around <em>the edits dealers make every day</em></h1>
         <a class="cs-hero__link" href="https://business.heyauto.com/" target="_blank" rel="noopener">Visit HeyAuto ↗</a>
       </header>
       <div class="cs-hero__media cs-hero__media--video" data-appear="hero">
@@ -49,16 +49,20 @@
       <section class="cs-info">
         <div class="cs-info__col">
           <h2 class="eyebrow">Project summary</h2>
-          <p class="cs-lead">HeyAuto Inventory Management is an advanced online solution designed to empower dealerships by providing real-time inventory monitoring and valuable insights.</p>
-          <dl class="cs-meta">
-            <div><dt>Client</dt><dd>HeyAuto</dd></div>
+          <p class="cs-lead">HeyAuto is where car dealerships manage the cars on their lot: prices, statuses, photos and marketplace listings. I redesigned its inventory page so managers can make their most frequent edits without opening each car.</p>
+        </div>
+        <div class="cs-info__col cs-info__col--meta">
+          <dl class="cs-meta cs-meta--wrap">
+            <div><dt>Client</dt><dd>HeyAuto, via Vivid Theory</dd></div>
             <div><dt>My role</dt><dd>Product Designer</dd></div>
             <div><dt>Year</dt><dd>2024</dd></div>
             <div><dt>Industry</dt><dd>SaaS, Inventory Management</dd></div>
           </dl>
+        </div>
+        <div class="cs-info__col cs-info__col--story">
           <h2 class="eyebrow">What I did</h2>
           <div class="cs-lead">
-            <p>As the sole Product Designer on this feature, I owned the full design cycle: I ran competitive analysis across dealer tools, identified friction points through 5 moderated user sessions with active car dealers, defined the information hierarchy for the new table layout, and produced wireframes through high-fidelity Figma prototypes ready for developer handoff.</p>
+            <p>As the sole Product Designer on this feature, I owned the full design cycle: I ran competitive analysis across dealer tools, identified friction points through 5 moderated user sessions with active car dealers, defined the information hierarchy for the new card layout, and produced wireframes through high-fidelity Figma prototypes ready for developer handoff.</p>
           </div>
         </div>
       </section>
@@ -66,54 +70,208 @@
       <section class="cs-band cs-band--dark" data-appear="up">
         <header class="cs-band__head">
           <p class="cs-label">Problem</p>
-          <h2 class="cs-title cs-title--narrow title" data-words>Willing to manage your inventory? <em>Be ready for too many clicks</em></h2>
+          <h2 class="cs-title cs-title--narrow title" data-words>Every car on the lot gets <em>4 to 8 manual edits</em></h2>
         </header>
-        <div class="cs-band__body cs-split">
-          <img class="cs-round" src="assets/images/heyauto-problem.png" width="412" height="345" style="aspect-ratio: 412 / 345" alt="The old HeyAuto inventory table" loading="lazy">
+        <div class="cs-band__body cs-stack">
           <div class="cs-text">
-            <p>Dealers told us the inventory table felt broken. Information was scattered, edit actions required too many clicks, and the interface looked dated compared to competitor tools. In usability sessions, I watched dealers lose track of where they were mid-task, that was the signal I needed to push for a full redesign, not a patch.</p>
+            <p>From intake to sale, a manager edits each car 4 to 8 times. With a typical lot of 80–150 cars, that adds up to about 15–35 manual edits a day across the inventory table.</p>
+            <p>Dealers told us that table felt broken. Information was scattered, edits took too many clicks, and the interface looked dated next to competitor tools. In usability sessions, I watched dealers lose their place mid-task. That was the signal I needed to push for a redesign, not a patch.</p>
           </div>
+          <figure class="cs-oldshot">
+            <div class="cs-oldshot__frame">
+              <img class="cs-oldshot__table" src="assets/images/heyauto-old-table.png" width="1566" height="580" alt="The inventory table I started from: photo thumbnails with a count, status, year, make, model, trim, stock number, price and VIN columns" loading="lazy">
+            </div>
+            <figcaption>The inventory table I started from. Photos showed as a few thumbnails and a count, and days in stock and views sat further along the wide table, past the edge of the screen.</figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="cs-band">
         <header class="cs-band__head">
           <p class="cs-label">Solution</p>
-          <h2 class="cs-title title" data-words>No more chaos — <em>meet the new car dealerships' easy-to-view and use inventory page</em></h2>
+          <h2 class="cs-title title" data-words>Designed around <em>how dealers actually edit</em></h2>
         </header>
-        <div class="cs-band__body cs-split cs-split--reverse">
+        <div class="cs-band__body cs-stack">
           <div class="cs-text">
-            <p>I facilitated scoping sessions with the PM and engineering lead to align on an MVP we could ship on time. I defined the design direction, which I named "Clear Design" and led the decisions around layout, hierarchy, and interaction patterns. The four principles I anchored the redesign around:</p>
-            <ul>
-              <li>Clear cards UI</li>
-              <li>More rich &amp; structured inventory information</li>
-              <li>Intuitive and simple behaviors</li>
-              <li>Desktop first -&gt; Given that 80% of our traffic came from desktop devices, and a lot of car dealers use laptops as their first option to browse and manage inventory.</li>
-            </ul>
+            <p>Before choosing a layout, I mapped what managers change on a car and how often. Price is the most frequent edit, and repricing usually happens to many cars at once. So the page had to make a single edit fast and a batch edit possible.</p>
           </div>
-          <img class="cs-round" src="assets/images/heyauto-solution.png" width="320" height="443" alt="Redesigned inventory card" loading="lazy">
+          <table class="cs-etable">
+            <thead><tr><th>What managers change</th><th class="cs-etable__num">Per car</th></tr></thead>
+            <tbody>
+                <tr>
+                  <td><div class="cs-etable__item"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><p class="cs-etable__title">Intake and recon</p><p class="cs-etable__text">Status (e.g. In Recon → Frontline Ready), VIN decoder check, adding or replacing photos (usually 20–30 more shots).</p></div></div></td>
+                  <td class="cs-etable__num">1–2×</td>
+                </tr>
+                <tr>
+                  <td><div class="cs-etable__item"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><div><p class="cs-etable__title">Repricing</p><p class="cs-etable__text">Price drops as the car ages, usually in steps at days 16–25, 31–45 and 46–60 if it hasn't sold.</p></div></div></td>
+                  <td class="cs-etable__num">2–4×</td>
+                </tr>
+                <tr>
+                  <td><div class="cs-etable__item"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span><div><p class="cs-etable__title">Marketplaces</p><p class="cs-etable__text">Turning AutoTrader, Kijiji and Facebook Marketplace listings on or off, rewriting the description if the car has sat for 30+ days.</p></div></div></td>
+                  <td class="cs-etable__num">1–2×</td>
+                </tr>
+                <tr>
+                  <td><div class="cs-etable__item"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="cs-etable__title">Location and status</p><p class="cs-etable__text">Moving the car between lots, setting Pending or Sold when it doesn't come through from the DMS.</p></div></div></td>
+                  <td class="cs-etable__num">1–2×</td>
+                </tr>
+            </tbody>
+          </table>
+
+          <!-- Decisions: numbered list on the left, the card on the right with matching numbered pins -->
+          <figure class="cs-dec">
+            <div class="cs-dec__panel">
+              <div class="cs-dec__text">
+                <h3 class="cs-dec__title">Three decisions that came out of it</h3>
+                <div class="cs-dec__item">
+                  <p class="cs-dec__tag"><span class="cs-dec__n">1</span>Inline price editing</p>
+                  <p>Price changes 2–4 times per car. Clicking the price on a card turns it into an input, so a markdown doesn't mean opening the car.</p>
+                </div>
+                <div class="cs-dec__item">
+                  <p class="cs-dec__tag"><span class="cs-dec__n">2</span>Multi-select and a bulk action bar</p>
+                  <p>We kept a checkbox in the corner of every card. Without it, repricing for the weekend means opening every car one by one. Selected cars get one action bar for price (by $ or %), status and marketplaces.</p>
+                </div>
+                <div class="cs-dec__item">
+                  <p class="cs-dec__tag"><span class="cs-dec__n">3</span>Days-in-stock badges</p>
+                  <p>In a table, managers scan for red cells. Cards have no columns, so each one shows how long the car has been on the lot as a badge that changes colour with age.</p>
+                </div>
+              </div>
+              <div class="cs-dec__visual">
+                <img class="cs-dec__card cs-dec__card--a" src="assets/images/heyauto-card.png" width="546" height="755" alt="Inventory card: photo with gallery dots and a checkbox in the corner, 2025 Audi SQ6 e-tron, a red 68 days in stock badge, traffic 940, price $74,280, Linked button" loading="lazy">
+                <img class="cs-dec__card cs-dec__card--b" src="assets/images/heyauto-card-edit.png" width="546" height="755" alt="The same card with the price turned into an input field showing $74,280 and a confirm tick" loading="lazy">
+                <span class="cs-dec__pin" style="left: 49.5%; top: 93.5%" aria-hidden="true">1</span>
+                <span class="cs-dec__pin" style="left: 51%; top: 8.8%" aria-hidden="true">2</span>
+                <span class="cs-dec__pin" style="left: 51%; top: 50%" aria-hidden="true">3</span>
+                <svg class="cs-dec__cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5 13l-6.8 1.3 3.9 7.2-2.9 1.5-3.9-7.3L4.6 20z"/></svg>
+              </div>
+            </div>
+            <figcaption>Left: the card as managers see it. Right: the same card while the price is being edited.</figcaption>
+          </figure>
+
+          <div class="cs-text">
+            <p>I ran scoping sessions with the PM and the engineering lead to agree on an MVP we could ship on time. The biggest cut was the switch between table and card views: the new table wasn't ready, so the MVP shipped with cards only. That's why the checkbox and the badges mattered. They carry over what managers relied on in the table: batch changes and spotting problem cars at a glance.</p>
+            <p>We designed desktop first. 80% of traffic came from desktop, and most dealers manage inventory on a laptop.</p>
+          </div>
+
+
+          <!-- Feature rows: text and screenshot side by side, alternating, with room around each -->
+          <div class="cs-rowset">
+            <div class="cs-row">
+              <div class="cs-row__text">
+                <p class="cs-row__eyebrow">Batch edits</p>
+                <h3 class="cs-row__title">Reprice the weekend <em>in one go</em></h3>
+                <p class="cs-row__sub">Select the cars, then act on all of them at once.</p>
+                <p class="cs-row__body">Selecting two or more cards brings up a floating bar at the bottom of the screen with three actions: change price, change status, publish to marketplaces.</p>
+              </div>
+              <figure class="cs-row__media">
+                <img src="assets/images/heyauto-bulk.png" width="790" height="412" alt="Inventory grid with three cards selected and a floating bar at the bottom: 3 selected, Change price, Change status, Publish to marketplaces" loading="lazy">
+              </figure>
+            </div>
+            <div class="cs-row cs-row--reverse">
+              <div class="cs-row__text">
+                <p class="cs-row__eyebrow">Days in stock</p>
+                <h3 class="cs-row__title">Cars that need attention <em>stand out</em></h3>
+                <p class="cs-row__sub">The badge changes colour as the car ages.</p>
+                <p class="cs-row__body">Grey up to 30 days, yellow at 31–45, red from day 46, at the same points as the usual price drops. A crossed-out price marks a recent markdown.</p>
+              </div>
+              <figure class="cs-row__media">
+                <img src="assets/images/heyauto-grid-badges.png" width="790" height="350" alt="Inventory grid with Days in Stock badges: 68 days in red, 6 days in grey, 31 days in yellow; crossed-out old prices; Linked, New Arrival and Unlinked labels" loading="lazy">
+              </figure>
+            </div>
+            <div class="cs-row">
+              <div class="cs-row__text">
+                <p class="cs-row__eyebrow">Empty state</p>
+                <h3 class="cs-row__title">When there are <em>no cars yet</em></h3>
+                <p class="cs-row__sub">One next step instead of a blank grid.</p>
+                <p class="cs-row__body">A new dealership starts with an empty inventory. The page says why it's empty and offers the same next step, Set Up Inventory, in both the banner and the grid.</p>
+              </div>
+              <figure class="cs-row__media">
+                <img src="assets/images/heyauto-empty.png" width="2000" height="1387" alt="Empty inventory: a banner saying No Inventory Detected with a Set Up Inventory link, and 0 vehicles with the message No vehicles have been synced yet" loading="lazy">
+              </figure>
+            </div>
+          </div>
+
         </div>
       </section>
 
       <section class="cs-band cs-band--dark cs-gallery" data-appear="up">
-        <p class="cs-label">Intial design</p>
-        <img src="assets/images/heyauto-initial.png" width="2048" height="1024" alt="Initial design of the inventory page" loading="lazy">
+        <p class="cs-label">Where it started</p>
+        <img src="assets/images/heyauto-initial.png" width="2048" height="1024" alt="The first version of the inventory page: a long table with a View Vehicle panel" loading="lazy">
+        <p class="cs-gallery__cap">The very first version, before the table I started from. To change anything, the manager opened the car's View Vehicle panel.</p>
         <p class="cs-label">Final design</p>
-        <img src="assets/images/heyauto-final.png" width="2000" height="1045" alt="Final design of the inventory page" loading="lazy">
+        <img class="cs-round" src="assets/images/heyauto-final-badges.png" width="1199" height="832" alt="Final inventory page: filters on the left, a grid of car cards with Days in Stock badges, crossed-out old prices and Linked, New Arrival and Unlinked labels" loading="lazy">
+        <p class="cs-gallery__cap">After: a card grid with filters on the left. Each card shows days in stock, traffic, price and marketplace status.</p>
       </section>
 
       <section class="cs-band">
         <header class="cs-band__head">
           <p class="cs-label">Impact</p>
-          <h2 class="cs-title title" data-words>Simplified the process of <em>accessing comprehensive data</em></h2>
+          <h2 class="cs-title title" data-words>What changed <em>after launch</em></h2>
         </header>
         <div class="cs-band__body">
           <div class="cs-text">
-            <p>I designed each new feature as an isolated A/B test so we could measure impact independently before merging into the core product. The redesigned inventory page increased task completion rates by <strong>20%</strong>, measured via session recordings in LogRocket. Dealers moved faster, made fewer errors, and support tickets related to inventory navigation dropped noticeably after launch.</p>
+            <p>I designed each new feature as an isolated A/B test, so we could measure its impact on its own before merging it into the core product. After launch, support tickets about finding and editing cars in the inventory went down.</p>
           </div>
-          <ul class="cs-facts cs-facts--single">
-            <li class="cs-facts__stack"><span>As a result, this new search experience redesign was very positive in terms of many aspects, it</span> <strong>increased the critical business metrics as well as the user engagement.</strong></li>
-          </ul>
+          <!-- Results: two staggered columns, four cards in the case colours, icon tiles at the side (same block as care-checklist) -->
+          <div class="cs-results">
+            <div class="cs-results__col">
+              <div class="cs-results__row cs-results__row--end">
+                <span class="cs-results__icon cs-results__icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                <div class="cs-result cs-result--pine" data-appear="rise">
+                  <p class="cs-result__num"><span data-roll="+5%|+10%|+15%|+20%">+20%</span></p>
+                  <p class="cs-result__text">Task completion on the redesigned inventory page, measured from LogRocket session recordings.</p>
+                </div>
+              </div>
+              <div class="cs-result cs-result--sand" data-appear="rise">
+                <p class="cs-result__num"><span data-roll="1|2|3">3</span></p>
+                <p class="cs-result__text">Batch actions for any set of selected cars: change price, change status, publish to marketplaces.</p>
+              </div>
+            </div>
+            <div class="cs-results__col cs-results__col--offset">
+              <div class="cs-result cs-result--mint" data-appear="rise">
+                <p class="cs-result__num">1<small> click</small></p>
+                <p class="cs-result__text">To start a price edit, right on the card, without opening the car.</p>
+              </div>
+              <div class="cs-results__row">
+                <div class="cs-result cs-result--sand" data-appear="rise">
+                  <p class="cs-result__num"><span data-roll="1|2|3|4">4</span></p>
+                  <p class="cs-result__text">Everyday tasks that got easier, from checking photos to finding a car for a customer.</p>
+                </div>
+                <span class="cs-results__icon cs-results__icon--pine" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12l3-3 2.5 5 2-1-2.5-5H18z"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-stack" style="margin-top: 48px">
+            <h3 class="cs-subtitle">What got easier</h3>
+            <div class="cs-text">
+              <p>The gain came from everyday tasks that the old table made slow. These four changed the most.</p>
+            </div>
+            <table class="cs-etable cs-etable--ba">
+              <thead><tr><th>Task</th><th>In the table</th><th>In the cards</th></tr></thead>
+              <tbody>
+                  <tr>
+                    <td><div class="cs-etable__item cs-etable__item--center"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg></span><p class="cs-etable__title">Checking photos</p></div></td>
+                    <td class="cs-etable__before">A few thumbnails and a count. To see whether real lot photos were up, or stock images and bad angles were still there, managers opened each car in a new tab.</td>
+                    <td class="cs-etable__after">A swipeable gallery on every card. A missing interior shot, a weak main photo or a stock image shows up while scrolling the grid.</td>
+                  </tr>
+                  <tr>
+                    <td><div class="cs-etable__item cs-etable__item--center"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg></span><p class="cs-etable__title">Spotting cars that aren't selling</p></div></td>
+                    <td class="cs-etable__before">Days in stock and views sat far from price, past the edge of a wide table. Managers scrolled sideways and compared the numbers in their heads.</td>
+                    <td class="cs-etable__after">Days in Stock, Gained Traffic and Price sit together on the card. A red Days in Stock badge next to low traffic reads as “reprice or refresh the listing” at a glance.</td>
+                  </tr>
+                  <tr>
+                    <td><div class="cs-etable__item cs-etable__item--center"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><p class="cs-etable__title">Checking marketplace sync</p></div></td>
+                    <td class="cs-etable__before">Listing status was hidden in integration tabs or small text columns.</td>
+                    <td class="cs-etable__after">A Linked or Unlinked label next to the price shows at a glance which cars are on the marketplaces, and opens the listing settings in one click.</td>
+                  </tr>
+                  <tr>
+                    <td><div class="cs-etable__item cs-etable__item--center"><span class="cs-etable__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><p class="cs-etable__title">Finding a car for a customer</p></div></td>
+                    <td class="cs-etable__before">The table read like an accounting report: hard to scan for options and awkward to show a customer on screen.</td>
+                    <td class="cs-etable__after">Make, body and price filters next to large photos, mileage, distance to the lot (“14 km”), New Arrival labels and crossed-out old prices. The page doubles as a catalog to show customers.</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -128,7 +286,7 @@
     <section class="cta">
       <div class="cta__head">
         <h2 class="title" data-words>Let's work <em>together</em></h2>
-        <p class="body-lg">Feel free to reach out and always happy to connect!</p>
+        <p class="body-lg">Feel free to reach out — I'm always happy to connect.</p>
       </div>
       <div class="contact">
         <a class="contact__row" href="mailto:margarita.levenets43@gmail.com">
